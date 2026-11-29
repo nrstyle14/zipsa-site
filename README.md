@@ -27,7 +27,7 @@ npx serve public
 ## 도메인
 
 - `zipsa.xyz` — 사이트 주소
-- `www.zipsa.xyz` — 루트(`zipsa.xyz`)로 301 리디렉션
+- `www.zipsa.xyz` — 루트(`zipsa.xyz`)로 리디렉션. `_redirects` 가 아니라 Cloudflare 리디렉션 규칙으로 처리
 
 ## 관련 링크
 
