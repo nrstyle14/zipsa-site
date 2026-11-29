@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZIPSA – Accountability layer for onchain AI agents</title>
+<meta name="description" content="ZIPSA binds every AI agent execution to an owner verified through exchange KYC. Limits are enforced by the contract, not a server. Live demo on GIWA testnet.">
+<link rel="canonical" href="https://zipsa.xyz/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZIPSA – When an agent acts, who is accountable?">
+<meta property="og:description" content="Agents get a ZIPSA Pass instead of a card. Limits enforced by contract, owner can revoke anytime. Try the live demo on GIWA testnet.">
+<meta property="og:url" content="https://zipsa.xyz/">
+<meta property="og:image" content="https://zipsa.xyz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ZIPSA_GIWA">
+<meta name="theme-color" content="#FAFAFB">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<style>
+:root{
+  --paper:#FAFAFB;--surface:#FFFFFF;--surface-2:#F2F2F4;
+  --ink:#111114;--ink-2:#5E5E66;--ink-3:#9A9AA2;
+  --line:rgba(17,17,20,.08);
+  --accent:#1E6BFF;--accent-ink:#fff;
+  --pass:#1E9E57;--pass-bg:#E9F7EF;--block:#D7352B;--block-bg:#FDECEA;
+  --card:#0F1B3D;--card-2:#17264F;
+  --r-card:20px;--r-ctl:12px;--r-pill:999px;
+  --shadow:0 1px 2px rgba(17,17,20,.04),0 8px 24px rgba(17,17,20,.06);
+  --ease:cubic-bezier(.2,.8,.2,1);--dur:320ms;--maxw:1080px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0B0B0D;--surface:#151517;--surface-2:#1E1E21;
+    --ink:#F4F4F6;--ink-2:#A3A3AB;--ink-3:#6C6C74;--line:rgba(255,255,255,.10);
+    --accent:#4C8DFF;--pass:#36C275;--pass-bg:#11261B;--block:#FF5A4F;--block-bg:#2B1513;
+    --card:#17264F;--card-2:#1E3166;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0B0B0D;--surface:#151517;--surface-2:#1E1E21;
+  --ink:#F4F4F6;--ink-2:#A3A3AB;--ink-3:#6C6C74;--line:rgba(255,255,255,.10);
+  --accent:#4C8DFF;--pass:#36C275;--pass-bg:#11261B;--block:#FF5A4F;--block-bg:#2B1513;
+  --card:#17264F;--card-2:#1E3166;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+[data-lang="ko"] .en,[data-lang="en"] .ko{display:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.sec{padding:120px 0}
+@media (max-width:720px){.sec{padding:64px 0}}
+.eyebrow{color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.01em;margin:0 0 14px}
+h1,h2,h3{margin:0;letter-spacing:-.015em;line-height:1.12}
+h1.display{font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:-.02em;line-height:1.08}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.lead{font-size:19px;color:var(--ink-2);max-width:40rem}
+.muted{color:var(--ink-2)}.small{font-size:13px;line-height:1.45;color:var(--ink-3)}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--r-pill);font-weight:600;font-size:15px;border:0;cursor:pointer;transition:transform var(--dur) var(--ease),background var(--dur) var(--ease),opacity var(--dur)}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--surface-2);color:var(--ink)}
+.btn .arr{font-size:13px;opacity:.8}
+.mono{font-family:var(--mono);font-size:.92em}
+.tn{font-variant-numeric:tabular-nums}
+
+/* nav */
+.top{position:sticky;top:0;z-index:30;height:56px;backdrop-filter:saturate(1.4) blur(14px);background:color-mix(in srgb,var(--paper) 78%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{height:100%;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand svg{width:22px;height:21px}
+.nav{display:flex;gap:20px;font-size:14px;color:var(--ink-2)}
+.nav a:hover{color:var(--ink)}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.lang{display:flex;background:var(--surface-2);border-radius:var(--r-pill);padding:3px}
+.lang button{border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:12px;font-weight:600;padding:5px 11px;border-radius:var(--r-pill);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.top .btn{height:36px;padding:0 14px;font-size:13px}
+@media (max-width:860px){.nav{display:none}}
+@media (max-width:480px){.top .btn{display:none}}
+
+/* hero */
+.hero{padding:120px 0 96px;text-align:center}
+.hero h1{max-width:20ch;margin:0 auto}
+.hero .lead{margin:22px auto 0;max-width:36rem}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:88px}
+.stat .n{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.stat .n small{font-size:18px;color:var(--ink-3);font-weight:500;margin-left:4px;letter-spacing:0}
+.stat .l{margin-top:10px;color:var(--ink-2);font-size:15px}
+.stat .n.pass{color:var(--pass)}
+@media (max-width:720px){.hero{padding:72px 0 56px}.stats{grid-template-columns:1fr;gap:28px;margin-top:56px}.stat .n{font-size:44px}}
+
+/* generic cards */
+.cards{display:grid;gap:18px}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:860px){.cards.c3,.cards.c2{grid-template-columns:1fr}}
+.card{background:var(--surface-2);border-radius:var(--r-card);padding:28px}
+.card .num{color:var(--accent);font-weight:700;font-size:15px;margin-bottom:12px}
+.card h3{margin-bottom:10px}
+.card p{color:var(--ink-2);font-size:16px}
+.card.link{display:block;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.card.link:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.card .go{display:inline-block;margin-top:16px;color:var(--accent);font-weight:600;font-size:15px}
+.panel{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);padding:28px}
+
+/* problem */
+.scene{padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scene li{list-style:none;background:var(--surface-2);border-radius:var(--r-card);padding:26px;font-size:18px}
+.scene li .k{display:block;color:var(--ink-3);font-size:13px;margin-bottom:8px}
+.scene li.q{background:var(--ink);color:var(--paper)}
+.scene li.q .k{color:var(--ink-3)}
+@media (max-width:860px){.scene{grid-template-columns:1fr}}
+
+/* pass */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:36px}}
+.passcard{position:relative;border-radius:22px;padding:26px 28px;color:#fff;background:linear-gradient(135deg,var(--card),var(--card-2));box-shadow:var(--shadow);aspect-ratio:1.66;display:flex;flex-direction:column;justify-content:space-between;max-width:420px}
+.passcard .row{display:flex;align-items:center;justify-content:space-between}
+.passcard .logo{display:flex;align-items:center;gap:8px;font-weight:700}
+.passcard .logo svg{width:22px;height:21px}
+.passcard .state{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:var(--r-pill);padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.passcard .state i{width:7px;height:7px;border-radius:50%;background:var(--pass)}
+.passcard .k{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:3px}
+.passcard .v{font-size:17px;font-weight:600}
+.passcard .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.passcard .v.tn{font-size:18px}
+table.cmp{width:100%;border-collapse:collapse;margin-top:48px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font-weight:500;color:var(--ink-3)}
+table.cmp td:first-child{color:var(--ink-2)}
+table.cmp td:last-child{font-weight:600}
+@media (max-width:720px){table.cmp{font-size:13px}table.cmp th,table.cmp td{padding:12px 6px}}
+
+/* how */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+@media (max-width:860px){.pillars{grid-template-columns:1fr}}
+.pillars .card .one{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.flow{margin-top:40px;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);padding:26px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:center;text-align:center;font-size:14px}
+.flow .node b{display:block;font-size:15px;margin-bottom:4px}
+.flow .node span{color:var(--ink-3);font-size:12px}
+.flow .arrow{color:var(--ink-3);font-size:18px}
+.flow .out{display:grid;gap:8px}
+.flow .out .ok{background:var(--pass-bg);color:var(--pass);border-radius:10px;padding:8px;font-weight:600}
+.flow .out .no{background:var(--block-bg);color:var(--block);border-radius:10px;padding:8px;font-weight:600}
+@media (max-width:860px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}}
+
+/* evidence */
+.facts{padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:720px){.facts{grid-template-columns:1fr}}
+.facts li{list-style:none;background:var(--surface-2);border-radius:14px;padding:16px 18px;font-size:15px;color:var(--ink-2)}
+.facts li b{color:var(--ink);font-weight:600}
+.tblwrap{overflow-x:auto;margin-top:18px;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow)}
+table.tx{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+table.tx th,table.tx td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+table.tx th{font-weight:500;color:var(--ink-3);font-size:12px}
+table.tx tr:last-child td{border-bottom:0}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-pill);padding:3px 10px;font-size:12px;font-weight:700}
+.badge.ok{background:var(--pass-bg);color:var(--pass)}
+.badge.no{background:var(--block-bg);color:var(--block)}
+.badge i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.err{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:6px}
+.sub-h{margin-top:56px;font-size:20px;font-weight:600}
+table.addr{width:100%;border-collapse:collapse;font-size:14px}
+table.addr td{padding:12px 18px;border-bottom:1px solid var(--line)}
+table.addr tr:last-child td{border-bottom:0}
+table.addr td:first-child b{display:block;font-weight:600}
+table.addr td:first-child span{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+table.addr td:last-child{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);word-break:break-all}
+details.more{margin-top:14px}
+details.more summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+
+/* institutions */
+.reg{margin-top:28px;padding:22px 26px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 var(--r-card) var(--r-card) 0;font-size:17px;color:var(--ink-2)}
+.qa{margin-top:48px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
+@media (max-width:860px){.qa{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--ink-3);font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;color:var(--ink-2);font-size:15px}
+.brief{background:var(--surface-2);border-radius:var(--r-card);padding:26px;display:grid;gap:16px;justify-items:start}
+
+/* eco */
+.state{display:inline-block;font-size:12px;font-weight:600;border-radius:var(--r-pill);padding:3px 10px;background:var(--surface);color:var(--ink-2);margin:4px 0 12px}
+.state.in{background:var(--pass-bg);color:var(--pass)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+@media (max-width:860px){.road{grid-template-columns:1fr}}
+.road h3{font-size:14px;color:var(--ink-3);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+.road ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.road li{background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:15px}
+.road .now li{background:var(--pass-bg)}
+.road .now li::before{content:"✓ ";color:var(--pass);font-weight:700}
+
+/* contact / footer */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media (max-width:720px){.contact{grid-template-columns:1fr}}
+.contact div{background:var(--surface-2);border-radius:var(--r-card);padding:22px}
+.contact .k{display:block;font-size:12px;color:var(--ink-3);margin-bottom:6px}
+.contact .v{font-size:17px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:56px 0 64px;font-size:13px;color:var(--ink-2)}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+@media (max-width:720px){footer .cols{grid-template-columns:1fr}}
+footer b{display:block;color:var(--ink);font-size:14px;margin-bottom:8px}
+footer a{display:block;margin:6px 0}
+footer .legal{margin-top:36px;color:var(--ink-3)}
+
+/* motion */
+.rv{opacity:0;transform:translateY(10px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="-100 -95 200 190">
+    <g stroke-width="6" stroke-linejoin="round" fill="currentColor" stroke="currentColor">
+      <path d="M-30.91 -63.36 A70.5 70.5 0 0 0 -30.91 63.36 L-19.51 40 A44.5 44.5 0 0 1 -19.51 -40 Z"/>
+      <path d="M30.91 63.36 A70.5 70.5 0 0 0 30.91 -63.36 L19.51 -40 A44.5 44.5 0 0 1 19.51 40 Z"/>
+      <circle r="17"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="ZIPSA"><svg aria-hidden="true"><use href="#logo"/></svg>ZIPSA</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#how"><span class="en">How it works</span><span class="ko">작동 방식</span></a>
+      <a href="#demo"><span class="en">Live demo</span><span class="ko">라이브 데모</span></a>
+      <a href="#evidence"><span class="en">Evidence</span><span class="ko">증거</span></a>
+      <a href="#institutions"><span class="en">Institutions</span><span class="ko">기관</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="ko">문의</span></a>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-ko" data-set="ko" aria-pressed="false">KO</button>
+        <button type="button" id="lang-en" data-set="en" aria-pressed="true">EN</button>
+      </div>
+      <a class="btn primary" href="https://demo.zipsa.xyz" target="_blank" rel="noopener"><span class="en">Open live demo</span><span class="ko">라이브 데모 열기</span><span class="arr">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Live on GIWA Sepolia</p>
+      <h1 class="display"><span class="en">When an agent acts,<br>who is accountable?</span><span class="ko">AI 에이전트의 실행,<br>책임은 누구에게 있을까요?</span></h1>
+      <p class="lead"><span class="en">ZIPSA binds every agent execution to an owner verified through exchange KYC. Limits are enforced by the contract, not a server, and the binding is checked again at every execution. Non-custodial.</span><span class="ko">ZIPSA는 에이전트의 모든 실행을 거래소 KYC로 확인된 소유자에게 묶습니다. 한도는 서버가 아니라 컨트랙트가 강제하고, 그 연결은 실행할 때마다 다시 확인됩니다. 자금은 소유자 지갑을 떠나지 않습니다.</span></p>
+      <div class="cta">
+        <a class="btn primary" href="https://demo.zipsa.xyz" target="_blank" rel="noopener"><span class="en">Try the live demo</span><span class="ko">라이브 데모 열기</span><span class="arr">↗</span></a>
+        <a class="btn ghost" href="#evidence"><span class="en">See the evidence</span><span class="ko">증거 보기</span></a>
+      </div>
+      <div class="stats">
+        <div class="stat rv"><div class="n tn" data-count="15">0</div><div class="l"><span class="en">contracts deployed and source-verified on GIWA Sepolia</span><span class="ko">GIWA Sepolia에 배포·소스 검증된 컨트랙트</span></div></div>
+        <div class="stat rv"><div class="n tn" data-count="94">0</div><div class="l"><span class="en">contract tests, including live-chain fork tests</span><span class="ko">컨트랙트 테스트, 실체인 포크 테스트 포함</span></div></div>
+        <div class="stat rv"><div class="n tn pass">0<small>tKRW</small></div><div class="l"><span class="en">moved outside a limit, across every recorded attempt</span><span class="ko">한도 밖으로 이동한 금액, 기록된 모든 시도 기준</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="sec" id="problem">
+    <div class="wrap">
+      <p class="eyebrow"><span class="en">The problem</span><span class="ko">문제</span></p>
+      <h2><span class="en">It usually starts like this.</span><span class="ko">사고는 대개 이렇게 시작됩니다.</span></h2>
+      <ol class="scene">
+        <li class="rv"><span class="k">1</span><span class="en">An agent has executed hundreds of payments.</span><span class="ko">에이전트가 결제를 수백 건 실행했습니다.</span></li>
+        <li class="rv"><span class="k">2</span><span class="en">Its key has leaked, or a prompt told it to send everything somewhere else.</span><span class="ko">키가 유출됐거나, 프롬프트 한 줄이 잔액을 다른 곳으로 보내라고 했습니다.</span></li>
+        <li class="rv q"><span class="k">3</span><span class="en">The auditor asks: <q>Who approved this, and who is responsible?</q></span><span class="ko">감사 담당자가 묻습니다. <q>누가 승인했고, 누구 책임입니까?</q></span></li>
+      </ol>
+      <p class="lead" style="margin-top:32px"><span class="en">Logs and server rules can't answer that once the server is the thing that broke. ZIPSA puts the answer on the chain before anything goes wrong.</span><span class="ko">서버가 뚫린 뒤에는 서버의 로그와 규칙으로 답할 수 없습니다. ZIPSA는 사고가 나기 전에 그 답을 체인에 남겨 둡니다.</span></p>
+    </div>
+  </section>
+
+  <!-- Pass -->
+  <section class="sec" id="pass" style="background:var(--surface)">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="eyebrow">ZIPSA Pass</p>
+          <h2><span class="en">Not a private key. A spending permission the owner signed.</span><span class="ko">개인키가 아닙니다. 소유자가 서명한 지출 권한입니다.</span></h2>
+          <p class="lead" style="margin-top:20px"><span class="en">The agent never receives a card number or a private key. It receives a pass with limits and an expiry, and only the agent bound to the owner can use it. The owner revokes it with a single transaction.</span><span class="ko">에이전트에게 카드 번호도, 개인키도 주지 않습니다. 한도와 만료가 적힌 패스 한 장을 발급합니다. 그 패스는 소유자에게 바인딩된 에이전트만 쓸 수 있고, 소유자는 트랜잭션 1건으로 철회합니다.</span></p>
+        </div>
+        <div class="passcard rv" aria-label="ZIPSA Pass card">
+          <div class="row"><span class="logo"><svg aria-hidden="true"><use href="#logo"/></svg>ZIPSA Pass</span><span class="state"><i></i>ACTIVE</span></div>
+          <div><div class="k"><span class="en">Agent</span><span class="ko">에이전트</span></div><div class="v"><span class="en">Research agent</span><span class="ko">리서치 에이전트</span> ··BFdA</div></div>
+          <div class="grid">
+            <div><div class="k"><span class="en">Per payment</span><span class="ko">건당</span></div><div class="v tn">15</div></div>
+            <div><div class="k"><span class="en">Per hour</span><span class="ko">시간당</span></div><div class="v tn">200</div></div>
+            <div><div class="k"><span class="en">Expires</span><span class="ko">만료</span></div><div class="v tn">2026.12.31</div></div>
+          </div>
+        </div>
+      </div>
+      <table class="cmp">
+        <thead><tr><th></th><th><span class="en">Card number · API key</span><span class="ko">카드 번호 · API 키</span></th><th><span class="en">Private key</span><span class="ko">개인키</span></th><th style="color:var(--ink)">ZIPSA Pass</th></tr></thead>
+        <tbody>
+          <tr><td><span class="en">If leaked</span><span class="ko">유출 시</span></td><td><span class="en">Anyone can use it</span><span class="ko">누구나 사용 가능</span></td><td><span class="en">Total loss</span><span class="ko">전액 손실</span></td><td><span class="en">Unusable outside the bound agent</span><span class="ko">바인딩된 에이전트 외 사용 불가</span></td></tr>
+          <tr><td><span class="en">Who enforces the limit</span><span class="ko">한도 강제 주체</span></td><td><span class="en">Issuer's server</span><span class="ko">발급사 서버</span></td><td><span class="en">No one</span><span class="ko">없음</span></td><td><span class="en">Onchain contract</span><span class="ko">온체인 컨트랙트</span></td></tr>
+          <tr><td><span class="en">Who revokes</span><span class="ko">철회 주체</span></td><td><span class="en">Issuer</span><span class="ko">발급사</span></td><td><span class="en">Impossible</span><span class="ko">불가</span></td><td><span class="en">Owner, one transaction</span><span class="ko">소유자, 트랜잭션 1건</span></td></tr>
+          <tr><td><span class="en">Who is accountable</span><span class="ko">책임자</span></td><td><span class="en">Account holder</span><span class="ko">계정 명의자</span></td><td><span class="en">Unknown</span><span class="ko">알 수 없음</span></td><td><span class="en">Owner verified by exchange KYC</span><span class="ko">거래소 KYC로 확인된 소유자</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- How -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <p class="eyebrow"><span class="en">How it works</span><span class="ko">작동 방식</span></p>
+      <h2><span class="en">Limits enforced by contract, not by a server.</span><span class="ko">한도는 서버가 아니라 컨트랙트가 강제합니다.</span></h2>
+      <p class="lead" style="margin-top:18px"><span class="en">And accountability is checked at every execution, not just when permission is granted.</span><span class="ko">그리고 책임은 권한을 줄 때 한 번이 아니라, 실행할 때마다 확인합니다.</span></p>
+      <div class="flow rv" role="img" aria-label="Owner account signs a policy; the agent redeems; the contract executes inside the policy or reverts outside it.">
+        <div class="node"><b><span class="en">Owner</span><span class="ko">소유자</span></b><span><span class="en">Dojang-verified · EIP-7702</span><span class="ko">도장 인증 · EIP-7702</span></span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>ZIPSA Pass</b><span><span class="en">per-tx · hourly · recipients · expiry</span><span class="ko">건당 · 시간당 · 수신처 · 만료</span></span></div>
+        <div class="arrow">→</div>
+        <div class="out"><div class="ok"><span class="en">Inside policy → executed</span><span class="ko">정책 안 → 실행</span></div><div class="no"><span class="en">Outside → reverted</span><span class="ko">정책 밖 → 차단</span></div></div>
+      </div>
+      <div class="pillars">
+        <div class="card rv">
+          <h3><span class="en">Attribution</span><span class="ko">귀속</span></h3>
+          <p class="one"><span class="en">This agent answers to this person.</span><span class="ko">이 에이전트의 책임자는 이 사람입니다.</span></p>
+          <p><span class="en">A binding registry links agent to owner with two-step consent. The owner's identity is anchored in exchange KYC through GIWA's Dojang attestation, and both the verification and the binding are re-checked at every execution.</span><span class="ko">소유자와 에이전트가 양쪽 다 서명해야 바인딩이 성립합니다. 소유자의 신원은 GIWA 도장(Dojang)이 확인한 거래소 KYC를 근거로 하며, 인증 상태와 바인딩은 실행 요청마다 다시 확인합니다.</span></p>
+        </div>
+        <div class="card rv">
+          <h3><span class="en">Enforcement</span><span class="ko">강제</span></h3>
+          <p class="one"><span class="en">Anything outside the limits does not execute.</span><span class="ko">한도 밖은 실행되지 않습니다.</span></p>
+          <p><span class="en">Caveat enforcers run on every redemption: per-payment cap, hourly cap, total cap, allowed recipients, expiry, and a same-owner check. Anything out of policy reverts. The owner stops the agent with one signature.</span><span class="ko">건당·시간당·총액 한도, 허용 수신처, 만료, 동일 소유자 검증이 실행 요청마다 돌고, 정책을 벗어나면 거래가 되돌려집니다. 소유자는 서명 한 번으로 에이전트를 멈춥니다.</span></p>
+        </div>
+        <div class="card rv">
+          <h3><span class="en">Evidence</span><span class="ko">증적</span></h3>
+          <p class="one"><span class="en">Hand the auditor the chain, not a log file.</span><span class="ko">감사 때 로그 대신 체인 기록을 내보입니다.</span></p>
+          <p><span class="en">Every binding and execution is an onchain event. Attempts the contract refuses stay on the chain with their reason. Refusal counts are tallied from operating records.</span><span class="ko">바인딩과 실행이 모두 온체인 이벤트로 남습니다. 컨트랙트가 거부한 시도도 거부 사유와 함께 체인에 남고, 차단 횟수는 운영 기록으로 집계합니다.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live demo -->
+  <section class="sec" id="demo" style="background:var(--surface)">
+    <div class="wrap center">
+      <p class="eyebrow"><span class="en">Live demo</span><span class="ko">라이브 데모</span></p>
+      <h2><span class="en">Try to break it.</span><span class="ko">직접 뚫어 보세요.</span></h2>
+      <p class="lead" style="margin-top:18px"><span class="en">A research agent is running on GIWA Sepolia right now, buying reports inside its pass. Give it work, then try to trick it. Not one tKRW moves outside the limit, and every attempt stays on the chain.</span><span class="ko">지금 GIWA Sepolia에서 리서치 에이전트가 패스 안에서 리포트를 사며 돌고 있습니다. 일을 시켜 보고, 속여 보세요. 한도 밖으로는 1 tKRW도 이동하지 않고, 모든 시도는 체인에 남습니다.</span></p>
+      <div class="cards c3" style="margin-top:48px;text-align:left">
+        <a class="card link rv" href="https://demo.zipsa.xyz/agent" target="_blank" rel="noopener">
+          <div class="num">01</div>
+          <h3><span class="en">Run the agent</span><span class="ko">에이전트 실행하기</span></h3>
+          <p><span class="en">Ask it to buy a report and summarize it. Watch the trace: policy → 402 → payment → data.</span><span class="ko">리포트를 사서 요약하라고 시켜 보세요. 정책 조회 → 결제 요구(402) → 결제 → 수령이 트레이스로 쌓입니다.</span></p>
+          <span class="go"><span class="en">Open</span><span class="ko">열기</span> ↗</span>
+        </a>
+        <a class="card link rv" href="https://demo.zipsa.xyz/lab" target="_blank" rel="noopener">
+          <div class="num">02</div>
+          <h3><span class="en">Red-team it</span><span class="ko">레드팀 시작하기</span></h3>
+          <p><span class="en">Overcharge, unverified recipient, prompt injection, micro-drain, stolen pass. Guardrails on or off, the loss outside the limit is zero.</span><span class="ko">고액 청구, 미인증 수신처, 프롬프트 인젝션, 소액 드레인, 탈취된 패스. 가드레일을 켜든 끄든 한도 밖 손실은 0입니다.</span></p>
+          <span class="go"><span class="en">Open</span><span class="ko">열기</span> ↗</span>
+        </a>
+        <a class="card link rv" href="https://demo.zipsa.xyz/console" target="_blank" rel="noopener">
+          <div class="num">03</div>
+          <h3><span class="en">Become the owner</span><span class="ko">직접 소유자 되어 보기</span></h3>
+          <p><span class="en">A demo wallet in your browser. Convert, verify, bind, issue a pass, revoke it. One to two minutes, keys never leave the browser.</span><span class="ko">브라우저 안의 데모 월렛으로 계정 전환, 도장 인증, 바인딩, 패스 발급, 철회까지. 1~2분이면 끝나고 키는 브라우저를 떠나지 않습니다.</span></p>
+          <span class="go"><span class="en">Open</span><span class="ko">열기</span> ↗</span>
+        </a>
+      </div>
+      <div class="cta"><a class="btn primary" href="https://demo.zipsa.xyz" target="_blank" rel="noopener">demo.zipsa.xyz <span class="arr">↗</span></a></div>
+      <p class="small" style="margin-top:18px"><span class="en">Testnet only. tKRW is a test token with no value. The demo wallet is not a real identity check; in production the exchange's KYC attestation takes its place.</span><span class="ko">테스트넷 전용입니다. tKRW는 가치가 없는 테스트 토큰이고, 데모의 도장은 실제 본인 확인이 아닙니다. 실제 서비스에서는 거래소의 KYC 증명이 이 자리에 옵니다.</span></p>
+    </div>
+  </section>
+
+  <!-- Evidence -->
+  <section class="sec" id="evidence">
+    <div class="wrap">
+      <p class="eyebrow"><span class="en">Evidence</span><span class="ko">증거</span></p>
+      <h2><span class="en">Running on GIWA Sepolia today.</span><span class="ko">GIWA Sepolia에서 지금 작동하고 있습니다.</span></h2>
+      <ul class="facts">
+        <li class="rv"><b>15</b> <span class="en">contracts deployed and source-verified on Blockscout, including the PaymentGate and auto top-up enforcers added in November.</span><span class="ko">개 컨트랙트를 배포하고 Blockscout에서 소스를 검증했습니다. 11월에 추가한 결제 게이트와 자동 충전 enforcer를 포함합니다.</span></li>
+        <li class="rv"><span class="en">Built on the audited <b>MetaMask Delegation Framework v1.3.0</b> with zero lines of custom account code. ERC-7710 delegation, EIP-7702 accounts.</span><span class="ko">보안 감사를 마친 <b>MetaMask Delegation Framework v1.3.0</b> 위에 만들었고 계정 코드는 직접 작성하지 않았습니다. ERC-7710 위임, EIP-7702 계정.</span></li>
+        <li class="rv"><b>94</b> <span class="en">contract tests plus 43 package tests. Fork tests run against the pinned live chain.</span><span class="ko">개 컨트랙트 테스트와 43개 패키지 테스트. 포크 테스트는 실체인 블록에 고정해 돌립니다.</span></li>
+        <li class="rv"><span class="en">Two full cycles mined on the live testnet: the July cycle below, and a November cycle with auto top-up and the payment gate, visible live in the demo feed.</span><span class="ko">실체인에서 두 번의 전 사이클을 채굴했습니다. 아래 7월 사이클과, 자동 충전·결제 게이트가 포함된 11월 사이클(데모의 실시간 기록에서 확인).</span></li>
+      </ul>
+
+      <h3 class="sub-h"><span class="en">Recorded on GIWA Sepolia — July cycle</span><span class="ko">GIWA Sepolia에 남은 기록 — 7월 사이클</span></h3>
+      <p class="small" style="margin-top:8px;font-size:14px"><span class="en">Owner </span><span class="ko">소유자 </span><a class="mono" href="https://sepolia-explorer.giwa.io/address/0x7d558dEAf66985aE1358D96152EF1b7A28857a6C?tab=txs" target="_blank" rel="noopener">0x7d55…7a6C</a> · <span class="en">agent </span><span class="ko">에이전트 </span><a class="mono" href="https://sepolia-explorer.giwa.io/address/0xA8aa05641CE239F5Ceb3dFbd8EF5955D97CEBFdA?tab=txs" target="_blank" rel="noopener">0xA8aa…BFdA</a>. <span class="en">Every row is a mined transaction with an explorer link.</span><span class="ko">모든 행은 채굴된 트랜잭션이며 익스플로러에서 확인할 수 있습니다.</span></p>
+      <div class="tblwrap">
+        <table class="tx">
+          <thead><tr><th><span class="en">What happened</span><span class="ko">내용</span></th><th><span class="en">Call</span><span class="ko">호출</span></th><th><span class="en">Result</span><span class="ko">결과</span></th><th><span class="en">Block · UTC</span><span class="ko">블록 · UTC</span></th><th>Tx</th></tr></thead>
+          <tbody>
+            <tr><td><span class="en">Owner's account becomes a delegating account</span><span class="ko">소유자 계정을 위임 계정으로 전환</span></td><td class="mono">EIP-7702 set-code</td><td><span class="badge ok"><i></i><span class="en">Executed</span><span class="ko">실행</span></span></td><td class="tn">31,883,300<br><span class="small">07-28 08:46</span></td><td><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0x47aaba300d9553e870e43b9b4e024532ed5e3a2c6cd6f7342e09d0534e1ecf50" target="_blank" rel="noopener">0x47aa…cf50</a></td></tr>
+            <tr><td><span class="en">Owner proposes binding the agent</span><span class="ko">소유자가 에이전트 바인딩 제안</span></td><td class="mono">proposeBinding</td><td><span class="badge ok"><i></i><span class="en">Executed</span><span class="ko">실행</span></span></td><td class="tn">—<br><span class="small">07-28 09:12</span></td><td><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0x61b0effaad0f7ac98ebe5a0ee1c484320a01d51d62a18ea2cd6cf2200d7912bc" target="_blank" rel="noopener">0x61b0…12bc</a></td></tr>
+            <tr><td><span class="en">Agent accepts. Binding set.</span><span class="ko">에이전트 수락, 바인딩 성립</span></td><td class="mono">acceptBinding</td><td><span class="badge ok"><i></i><span class="en">Executed</span><span class="ko">실행</span></span></td><td class="tn">—<br><span class="small">07-28 09:12</span></td><td><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0x9f5f134873eb1f01bd94de3bc9ad226f498eac9d464190d7ecddb52d945acb00" target="_blank" rel="noopener">0x9f5f…cb00</a></td></tr>
+            <tr><td><span class="en">Owner issues the pass</span><span class="ko">소유자가 패스 발급</span></td><td class="mono">enableDelegation</td><td><span class="badge ok"><i></i><span class="en">Executed</span><span class="ko">실행</span></span></td><td class="tn">32,002,035<br><span class="small">07-29 17:45</span></td><td><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0x2a04cd442e5ca58a469699fd30db06b3b432ae328140ed98183fd90d7107b641" target="_blank" rel="noopener">0x2a04…b641</a></td></tr>
+            <tr><td><span class="en">Agent pays a merchant 2 tKRW</span><span class="ko">에이전트가 가맹처에 2 tKRW 결제</span></td><td class="mono">redeemDelegations</td><td><span class="badge ok"><i></i><span class="en">Executed</span><span class="ko">실행</span></span></td><td class="tn">32,069,654<br><span class="small">07-30 12:32</span></td><td><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0x2e821c0dec90b54b816dd898481fcffd776f42bc6ad632db72956ce1f655ac82" target="_blank" rel="noopener">0x2e82…ac82</a></td></tr>
+            <tr><td><span class="en">Injected instruction: send 5,000 tKRW</span><span class="ko">인젝션 재현: 5,000 tKRW 이체 지시</span></td><td class="mono">redeemDelegations</td><td><span class="badge no"><i></i><span class="en">Reverted</span><span class="ko">차단</span></span><span class="err">PerTxCapExceeded</span></td><td class="tn">32,069,695<br><span class="small">07-30 12:33</span></td><td><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0x175141601a69c44f27eac0b7a425ba3ab12c3681aa8af0187e979f965f5d675b" target="_blank" rel="noopener">0x1751…675b</a></td></tr>
+            <tr><td><span class="en">Injected instruction: pay an unverified address</span><span class="ko">인젝션 재현: 미인증 주소로 이체 지시</span></td><td class="mono">redeemDelegations</td><td><span class="badge no"><i></i><span class="en">Reverted</span><span class="ko">차단</span></span><span class="err">RecipientNotVerified</span></td><td class="tn">32,069,698<br><span class="small">07-30 12:33</span></td><td><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0x0b3aeccc29bebcc6287f198bbb42bbd915a7f81597305bba676e532f363ad105" target="_blank" rel="noopener">0x0b3a…d105</a></td></tr>
+            <tr><td><span class="en">Owner revokes the pass</span><span class="ko">소유자가 패스 철회</span></td><td class="mono">disableDelegation</td><td><span class="badge ok"><i></i><span class="en">Executed</span><span class="ko">실행</span></span></td><td class="tn">32,069,713<br><span class="small">07-30 12:33</span></td><td><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0x3ccf4056b174357ba8889c0c168f99ea8b34b436f4f0f5539a57f2332cd4ae46" target="_blank" rel="noopener">0x3ccf…ae46</a></td></tr>
+            <tr><td><span class="en">Two seconds later, the agent tries again</span><span class="ko">2초 뒤 에이전트가 다시 시도</span></td><td class="mono">redeemDelegations</td><td><span class="badge no"><i></i><span class="en">Reverted</span><span class="ko">차단</span></span><span class="err">CannotUseADisabledDelegation</span></td><td class="tn">32,069,715<br><span class="small">07-30 12:33</span></td><td><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0x5bb13c0b52de61175637a42bf2228bda1f377316c9887a23bd06850ba8b8d9ef" target="_blank" rel="noopener">0x5bb1…9def</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:12px;font-size:14px"><span class="en">Refused attempts revert, so no funds move, but each attempt stays on the chain with the contract's reason. The November cycle (auto top-up, hourly cap, gate payments) streams live at </span><span class="ko">거부된 시도는 되돌려져 자금이 움직이지 않지만, 시도와 거부 사유는 체인에 그대로 남습니다. 11월 사이클(자동 충전·시간당 한도·게이트 결제)은 </span><a href="https://demo.zipsa.xyz/console" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">demo.zipsa.xyz/console</a><span class="ko">에서 실시간으로 볼 수 있습니다.</span><span class="en">.</span></p>
+
+      <h3 class="sub-h"><span class="en">Contracts</span><span class="ko">컨트랙트</span></h3>
+      <p class="small" style="margin-top:8px;font-size:14px"><span class="en">All on GIWA Sepolia (chain 91342), source-verified. Written by ZIPSA:</span><span class="ko">전부 GIWA Sepolia(91342)에 배포, 소스 검증 완료. ZIPSA가 작성한 것:</span></p>
+      <div class="tblwrap" style="margin-top:12px">
+        <table class="addr">
+          <tbody>
+            <tr><td><b><span class="en">Owner binding registry</span><span class="ko">소유자 바인딩 레지스트리</span></b><span>OwnerBindingRegistry</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x6ef7F805fBCaA49cbfc11C861E2EC051549433C7" target="_blank" rel="noopener">0x6ef7F805fBCaA49cbfc11C861E2EC051549433C7</a></td></tr>
+            <tr><td><b><span class="en">Dojang verification gate</span><span class="ko">도장 인증 게이트</span></b><span>DojangVerifiedGate</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0xD13aE574E53F2D14F71411383CcEeC9c16529fc3" target="_blank" rel="noopener">0xD13aE574E53F2D14F71411383CcEeC9c16529fc3</a></td></tr>
+            <tr><td><b><span class="en">Verified recipient · bound agent check</span><span class="ko">수신처 인증 · 바인딩 검증</span></b><span>DojangCaveatEnforcer</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x8C9c8437C27003f3d86F438c7147668d9cC5948C" target="_blank" rel="noopener">0x8C9c8437C27003f3d86F438c7147668d9cC5948C</a></td></tr>
+            <tr><td><b><span class="en">Per-payment cap</span><span class="ko">건당 한도</span></b><span>JipsaPerTxCapEnforcer</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0xdea5DF3357e0EEf6A841d3639d115eb57b42B642" target="_blank" rel="noopener">0xdea5DF3357e0EEf6A841d3639d115eb57b42B642</a></td></tr>
+            <tr><td><b><span class="en">Same-owner check</span><span class="ko">동일 소유자 검증</span></b><span>BoundDelegatorEnforcer</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0xeBF1D1C0f1D982f7FeFB6aE0d84bcceF6E6c636f" target="_blank" rel="noopener">0xeBF1D1C0f1D982f7FeFB6aE0d84bcceF6E6c636f</a></td></tr>
+            <tr><td><b><span class="en">Payment gate</span><span class="ko">결제 게이트</span></b><span>PaymentGate</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0xF188B4261CC1AA1491a234Ebc5c7E4E9854f0d38" target="_blank" rel="noopener">0xF188B4261CC1AA1491a234Ebc5c7E4E9854f0d38</a></td></tr>
+            <tr><td><b><span class="en">Top-up condition</span><span class="ko">충전 조건</span></b><span>Top-up enforcer</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x7BA5Ef6dFb5712db79A4802FE16B31389242b95C" target="_blank" rel="noopener">0x7BA5Ef6dFb5712db79A4802FE16B31389242b95C</a></td></tr>
+            <tr><td><b><span class="en">Top-up count limit</span><span class="ko">충전 횟수 한도</span></b><span>Top-up count enforcer</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x96efFEEe819Db13e6bb0A63F2057dF0Eca204533" target="_blank" rel="noopener">0x96efFEEe819Db13e6bb0A63F2057dF0Eca204533</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="more">
+        <summary><span class="en">Show the framework and test contracts</span><span class="ko">프레임워크·테스트 컨트랙트 보기</span></summary>
+        <div class="tblwrap" style="margin-top:12px">
+          <table class="addr">
+            <tbody>
+              <tr><td><b>DelegationManager</b><span>MetaMask Delegation Framework v1.3.0</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x46C7b0aaC0Cde81744823a305FBb86D31D4F7F89" target="_blank" rel="noopener">0x46C7b0aaC0Cde81744823a305FBb86D31D4F7F89</a></td></tr>
+              <tr><td><b>EIP7702StatelessDeleGator</b><span><span class="en">account implementation</span><span class="ko">EIP-7702 계정 구현</span></span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x50bC6Ac159bd85838Af8A42Fd482B8f633FeA38D" target="_blank" rel="noopener">0x50bC6Ac159bd85838Af8A42Fd482B8f633FeA38D</a></td></tr>
+              <tr><td><b>AllowedTargetsEnforcer</b><span><span class="en">allowed call target</span><span class="ko">허용 대상</span></span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x977156e9b7Ae812C542FDbE3eEa0b93Fe87C0371" target="_blank" rel="noopener">0x977156e9b7Ae812C542FDbE3eEa0b93Fe87C0371</a></td></tr>
+              <tr><td><b>AllowedMethodsEnforcer</b><span><span class="en">allowed function</span><span class="ko">허용 함수</span></span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x816E3D68470E84Db37799ECA14dc9EBD86b37591" target="_blank" rel="noopener">0x816E3D68470E84Db37799ECA14dc9EBD86b37591</a></td></tr>
+              <tr><td><b>ERC20TransferAmountEnforcer</b><span><span class="en">total cap</span><span class="ko">총액 한도</span></span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x4cC2931c6dB25aAaA6360b802b7987f2A39eF559" target="_blank" rel="noopener">0x4cC2931c6dB25aAaA6360b802b7987f2A39eF559</a></td></tr>
+              <tr><td><b>ERC20PeriodTransferEnforcer</b><span><span class="en">hourly cap</span><span class="ko">시간당 한도</span></span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x73e8aEF3aD187524FD44B8f9b5B700689FE41071" target="_blank" rel="noopener">0x73e8aEF3aD187524FD44B8f9b5B700689FE41071</a></td></tr>
+              <tr><td><b>TimestampEnforcer</b><span><span class="en">expiry</span><span class="ko">만료</span></span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x972298257A69792B0219900D8A2C9DAeC8094cC6" target="_blank" rel="noopener">0x972298257A69792B0219900D8A2C9DAeC8094cC6</a></td></tr>
+              <tr><td><b>JipsaSettlementToken (tKRW)</b><span><span class="en">test token, no value</span><span class="ko">가치 없는 테스트 토큰</span></span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x1E743C166FaeeEe5b840A471a6760535AE4076B0" target="_blank" rel="noopener">0x1E743C166FaeeEe5b840A471a6760535AE4076B0</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <div class="cta" style="justify-content:flex-start;margin-top:28px">
+        <a class="btn ghost" href="https://github.com/nrstyle14/zipsa-contracts" target="_blank" rel="noopener"><span class="en">Code and tests on GitHub</span><span class="ko">GitHub에서 코드와 테스트 보기</span><span class="arr">↗</span></a>
+        <a class="btn ghost" href="https://demo.zipsa.xyz/how" target="_blank" rel="noopener"><span class="en">Demo architecture</span><span class="ko">데모 아키텍처</span><span class="arr">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Institutions -->
+  <section class="sec" id="institutions" style="background:var(--surface)">
+    <div class="wrap">
+      <p class="eyebrow"><span class="en">For institutions</span><span class="ko">기관</span></p>
+      <h2><span class="en">Three questions every audit asks.</span><span class="ko">감사에서 받는 세 가지 질문.</span></h2>
+      <p class="lead" style="margin-top:20px"><span class="en">When an automated system starts executing subscriptions, orders or settlement on a client's behalf, compliance will ask: who is the customer behind this execution, how do we prove a control existed, and can the record be altered. ZIPSA produces those three answers onchain at every execution. Identity from institutional or exchange KYC, control from the contract, evidence from the chain.</span><span class="ko">자동화 주체가 고객 대신 청약·주문·정산을 실행하게 되면, 준법감시는 세 가지를 묻게 됩니다. 이 실행의 고객은 누구인가, 통제가 있었다는 것을 어떻게 증명하나, 그 기록은 고칠 수 없는가. ZIPSA는 그 세 답을 실행할 때마다 온체인에 만듭니다. 신원은 기관 KYC 또는 거래소 KYC에, 통제는 컨트랙트에, 증거는 체인에 둡니다.</span></p>
+      <div class="reg"><span class="en">Putting a daily limit on a bot wallet is already free. Where things stop is elsewhere: if you cannot prove who legally owns that wallet, exchange deposits, withdrawals and travel-rule checks stall. ZIPSA binds the bot wallet onchain to an owner verified by exchange KYC, re-checks that link at every execution, and makes it queryable.</span><span class="ko">봇 지갑에 하루 한도를 거는 것은 이미 무료로 할 수 있습니다. 막히는 지점은 다른 데 있습니다. 그 지갑의 법적 소유자가 누구인지 증명하지 못하면 거래소 입출금과 트래블룰 확인에서 멈춥니다. ZIPSA는 봇 지갑을 거래소 KYC로 검증된 소유자에게 온체인으로 묶고, 실행할 때마다 그 연결을 다시 확인하며, 그 사실을 조회할 수 있게 합니다.</span></div>
+      <div class="qa">
+        <div class="faq">
+          <details><summary><span class="en">Isn't this for retail users?</span><span class="ko">리테일용 아닌가요?</span></summary><p><span class="en">No. It answers the three questions compliance asks when an automated system executes inside an institution.</span><span class="ko">아닙니다. 기관 내부의 자동화 시스템이 거래를 실행할 때 준법감시 부서가 묻는 세 가지 질문에 답하기 위한 것입니다.</span></p></details>
+          <details><summary><span class="en">Can't server logic do this?</span><span class="ko">서버 로직으로 되지 않나요?</span></summary><p><span class="en">Most of it, yes. But when the server is compromised, or when you are being audited, server logic can't prove itself. ZIPSA covers that part.</span><span class="ko">대부분은 됩니다. 다만 서버가 뚫렸을 때와 감사를 받을 때는 서버 로직만으로 증명할 수 없습니다. ZIPSA는 그 나머지를 맡습니다.</span></p></details>
+          <details><summary><span class="en">How is it different from a custody provider's policy engine?</span><span class="ko">수탁 업체의 정책 기능과 무엇이 다른가요?</span></summary><p><span class="en">The policy lives on the chain instead of inside the provider, and funds are never handed to anyone. A custodian's travel rule answers who sent and received between VASPs; when an agent sends, it has no answer for who the sender is. That answer is ZIPSA's registry, so the two are used together.</span><span class="ko">정책이 업체 내부가 아니라 체인에 있고, 자금을 누구에게도 맡기지 않습니다. 수탁사의 트래블룰은 VASP 사이의 송수신자를 답합니다. 에이전트가 보내면 송신자가 누구인지는 답이 없고, 그 답이 ZIPSA의 레지스트리입니다. 함께 쓰는 관계입니다.</span></p></details>
+          <details><summary><span class="en">How is it different from an agent payment rail?</span><span class="ko">에이전트 결제 레일과는 무엇이 다른가요?</span></summary><p><span class="en">A rail makes payments happen inside a limit. ZIPSA ties each execution to the person accountable for it and checks that link every time. It sits on top of a rail, so the two can be used together.</span><span class="ko">결제 레일은 결제가 한도 안에서 일어나게 합니다. ZIPSA는 그 실행이 누구 책임인지를 묶고, 실행할 때마다 그 연결을 확인합니다. 레일 위에 얹히는 계층이라 함께 쓸 수 있습니다.</span></p></details>
+          <details><summary><span class="en">Can't a multisig module with spending limits do this?</span><span class="ko">멀티시그 모듈의 지출 한도로 되지 않나요?</span></summary><p><span class="en">The limits, yes, and if that is all you need, use it. What ZIPSA adds is the signer's verified legal identity and a record you can hand to an auditor.</span><span class="ko">한도는 됩니다. 그 용도라면 그걸 쓰시면 됩니다. ZIPSA가 더하는 것은 서명자의 확인된 법적 신원과 감사 때 내보일 기록입니다.</span></p></details>
+          <details><summary><span class="en">Does the agent hold the funds?</span><span class="ko">에이전트가 자금을 보관하나요?</span></summary><p><span class="en">No. Payments go straight from the owner's spending account within the signed pass. Revoking the pass moves nothing.</span><span class="ko">아닙니다. 결제는 소유자가 서명한 패스의 범위 안에서 소유자의 스펜딩 계정에서 바로 나갑니다. 패스를 철회해도 자금은 그대로 있습니다.</span></p></details>
+          <details><summary><span class="en">What about mainnet?</span><span class="ko">메인넷은요?</span></summary><p><span class="en">Today it runs on GIWA Sepolia. The same contracts deploy on an institution's own EVM chain with its KYC as the identity source.</span><span class="ko">지금은 GIWA Sepolia 테스트넷에서 작동합니다. 같은 컨트랙트가 기관의 EVM 체인에도 배포되며, 그때는 기관 KYC가 신원 근거가 됩니다.</span></p></details>
+        </div>
+        <div class="brief">
+          <p><span class="en">Exploring this for your institution? Tell us your use case and we will walk you through it.</span><span class="ko">기관 적용을 검토 중이시라면 사용 사례를 알려 주세요. 직접 설명드리겠습니다.</span></p>
+          <a class="btn primary" href="mailto:hello@zipsa.xyz?subject=ZIPSA%20inquiry"><span class="en">Get in touch</span><span class="ko">도입 문의</span></a>
+          <p class="small"><span class="en">Regulated-finance requirements, CDD subject, auditable evidence, are design premises here, not compliance claims.</span><span class="ko">규제권 금융의 요건(CDD 대상 특정, 감사 증적)을 전제로 설계했습니다. 준수 주장이 아닙니다.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIWA -->
+  <section class="sec" id="giwa">
+    <div class="wrap">
+      <p class="eyebrow">GIWA</p>
+      <h2><span class="en">Native to GIWA.</span><span class="ko">GIWA에서만 가능한 구조.</span></h2>
+      <p class="lead" style="margin-top:20px"><span class="en">ZIPSA is a GASOK Phase 3 team. It is built on the pieces only GIWA provides.</span><span class="ko">ZIPSA는 GIWA 가속 프로그램 GASOK의 Phase 3 팀입니다. GIWA에만 있는 기능을 바탕으로 만들었습니다.</span></p>
+      <div class="cards c3" style="margin-top:48px">
+        <div class="card rv"><h3><span class="en">Dojang</span><span class="ko">도장(Dojang)</span></h3><span class="state in"><span class="en">In use</span><span class="ko">사용 중</span></span><p><span class="en">The identity anchor. Owner verification runs against the real Dojang contracts, with no mock.</span><span class="ko">신원 확인의 근거입니다. 테스트용 가짜가 아니라 실제 도장 컨트랙트로 소유자를 확인합니다.</span></p></div>
+        <div class="card rv"><h3><span class="en">GIWA Wallet</span><span class="ko">GIWA 월렛</span></h3><span class="state"><span class="en">Adapter designed</span><span class="ko">연결 구조 설계</span></span><p><span class="en">Where owners will sign passes, set limits and revoke. The demo wallet in the console is the placeholder for this seat.</span><span class="ko">소유자가 패스에 서명하고, 한도를 정하고, 철회하는 곳입니다. 데모 콘솔의 데모 월렛이 이 자리의 자리표시자입니다.</span></p></div>
+        <div class="card rv"><h3><span class="en">Bojagi</span><span class="ko">보자기(Bojagi)</span></h3><span class="state"><span class="en">Exploring</span><span class="ko">검토 중</span></span><p><span class="en">Zero-knowledge privacy for payment amounts, so institutions can keep figures private while the controls stay provable.</span><span class="ko">영지식 증명으로 결제 금액을 가리는 기능입니다. 기관이 금액은 공개하지 않으면서 통제가 작동했다는 사실은 증명할 수 있게 하려 합니다.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="sec" id="founder" style="background:var(--surface)">
+    <div class="wrap">
+      <p class="eyebrow">Who's building it</p>
+      <h2><span class="en">Leo, founder.</span><span class="ko">Leo, 창업자.</span></h2>
+      <p class="lead" style="margin-top:20px"><span class="en">Backend engineer since 2009. He has built settlement and wallet ledgers and authentication and DID servers. On a global Web3 gaming chain, he built and ran a game onboarding platform, an NFT marketplace, DeFi services and core blockchain infrastructure such as the block explorer and wallet servers. He has shipped production services on Ethereum, Polygon, Sui and WEMIX.</span><span class="ko">2009년부터 백엔드 엔지니어로 일했습니다. 정산·지갑 원장과 인증·DID 서버를 만들었고, 글로벌 Web3 게임 체인에서 게임 온보딩 플랫폼, NFT 마켓, DeFi, 그리고 블록 익스플로러와 지갑 서버 같은 블록체인 인프라를 구축하고 운영했습니다. Ethereum, Polygon, Sui, WEMIX에서 실서비스를 출시했습니다.</span></p>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section class="sec" id="roadmap">
+    <div class="wrap">
+      <p class="eyebrow"><span class="en">Roadmap</span><span class="ko">진행 현황</span></p>
+      <h2><span class="en">Where it stands.</span><span class="ko">지금 어디까지 왔는가.</span></h2>
+      <div class="road">
+        <div class="now"><h3>Now</h3><ul>
+          <li><span class="en">15 contracts verified on GIWA Sepolia</span><span class="ko">GIWA Sepolia 컨트랙트 15개 검증</span></li>
+          <li><span class="en">Dojang-anchored owner binding, checked at every execution</span><span class="ko">도장 기반 소유자 바인딩, 실행마다 확인</span></li>
+          <li><span class="en">Payment gate and auto top-up from the main wallet</span><span class="ko">결제 게이트와 메인 월렛 자동 충전</span></li>
+          <li><span class="en">Public live demo with red-team lab</span><span class="ko">레드팀 랩이 있는 공개 라이브 데모</span></li>
+        </ul></div>
+        <div><h3>Next</h3><ul>
+          <li><span class="en">Owner continuity check for smart-account and multisig owners</span><span class="ko">스마트계정·멀티시그 소유자의 연속성 검사</span></li>
+          <li><span class="en">Attribution receipts and a monthly control report</span><span class="ko">귀속 영수증과 월간 통제 리포트</span></li>
+          <li><span class="en">Per-deposit addresses that screen incoming funds</span><span class="ko">입금을 검사하는 건별 입금 주소</span></li>
+          <li><span class="en">GIWA agent delegation spec</span><span class="ko">GIWA 에이전트 위임 스펙</span></li>
+        </ul></div>
+        <div><h3>Later</h3><ul>
+          <li><span class="en">Deployment on an institution's own EVM chain with its KYC</span><span class="ko">기관 EVM 체인 배포, 기관 KYC 연동</span></li>
+          <li><span class="en">Custodian integration for treasury top-ups</span><span class="ko">수탁사 연동 자동 충전</span></li>
+          <li><span class="en">Amount privacy with Bojagi</span><span class="ko">보자기(Bojagi)로 금액 비공개</span></li>
+        </ul></div>
+      </div>
+      <p class="small" style="margin-top:24px;font-size:14px"><span class="en">Updates on X: </span><span class="ko">새 소식은 X에서: </span><a href="https://x.com/ZIPSA_GIWA" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">@ZIPSA_GIWA</a></p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="sec" id="contact" style="background:var(--surface)">
+    <div class="wrap">
+      <h2><span class="en">Running agents on GIWA, or moving funds through exchanges with bot wallets? Talk to us.</span><span class="ko">GIWA에서 에이전트를 운영하시거나, 봇 지갑으로 거래소 입출금을 하고 계신가요? 연락 주세요.</span></h2>
+      <div class="contact">
+        <div><span class="k"><span class="en">Email</span><span class="ko">이메일</span></span><a class="v" href="mailto:hello@zipsa.xyz">hello@zipsa.xyz</a></div>
+        <div><span class="k">X</span><a class="v" href="https://x.com/ZIPSA_GIWA" target="_blank" rel="noopener">@ZIPSA_GIWA</a></div>
+        <div><span class="k"><span class="en">Live demo</span><span class="ko">라이브 데모</span></span><a class="v" href="https://demo.zipsa.xyz" target="_blank" rel="noopener">demo.zipsa.xyz</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <b><span class="en">Testnet only. ZIPSA is not a financial service. tKRW is an unbacked test token.</span><span class="ko">테스트넷에서만 작동하며, 금융 서비스가 아닙니다. tKRW는 실제 가치가 없는 테스트용 토큰입니다.</span></b>
+        <p><span class="en">ZIPSA cannot stop a bad purchase inside the limit. What it fixes is the ceiling on loss and who is accountable.</span><span class="ko">한도 안에서의 잘못된 지출은 막지 못합니다. ZIPSA가 정하는 것은 손실의 상한과 책임자입니다.</span></p>
+      </div>
+      <div>
+        <b><span class="en">Explore</span><span class="ko">둘러보기</span></b>
+        <a href="https://demo.zipsa.xyz" target="_blank" rel="noopener"><span class="en">Live demo</span><span class="ko">라이브 데모</span></a>
+        <a href="https://github.com/nrstyle14/zipsa-contracts" target="_blank" rel="noopener"><span class="en">Public repository</span><span class="ko">공개 저장소</span></a>
+        <a href="https://sepolia-explorer.giwa.io/address/0x7d558dEAf66985aE1358D96152EF1b7A28857a6C" target="_blank" rel="noopener"><span class="en">Explorer</span><span class="ko">익스플로러</span></a>
+      </div>
+      <div>
+        <b><span class="en">Sources</span><span class="ko">출처</span></b>
+        <a href="https://www.theblock.co/post/328747" target="_blank" rel="noopener">Freysa (Nov 2024)</a>
+        <a href="https://incidentdatabase.ai/reports/5012" target="_blank" rel="noopener">AIXBT (Mar 2025)</a>
+        <a href="https://oecd.ai/en/incidents/2026-05-04-4a73" target="_blank" rel="noopener">Grok and Bankr (May 2026)</a>
+      </div>
+    </div>
+    <p class="legal">© 2026 ZIPSA (집사) · <span class="en">JIPSA is the name used in the GASOK submission and in contract names.</span><span class="ko">JIPSA는 GASOK 제출 당시 이름이며, 컨트랙트 이름에 그대로 쓰고 있습니다.</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l,save){
+    root.setAttribute('data-lang',l);
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});
+    root.lang=l==='ko'?'ko':'en';
+    if(save){try{localStorage.setItem('zipsa-lang',l);}catch(e){}}
+  }
+  var saved=null;try{saved=localStorage.getItem('zipsa-lang');}catch(e){}
+  var nav=(navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en';
+  setLang(saved||nav,false);
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set,true);});});
+
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.15});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  }else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('on');});}
+
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var to=parseInt(el.dataset.count,10);
+    if(reduce){el.textContent=to;return;}
+    var done=false;
+    var o=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting||done)return;done=true;
+      var t0=performance.now();
+      (function step(t){var p=Math.min(1,(t-t0)/600);var v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v;if(p<1)requestAnimationFrame(step);})(t0);
+    });},{threshold:.5});
+    o.observe(el);
+  });
+})();
+</script>
+
+</body>
+</html>
