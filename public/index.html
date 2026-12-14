@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZIPSA – Accountability layer for onchain AI agents</title>
-<meta name="description" content="ZIPSA binds every AI agent execution to an owner verified through exchange KYC. Limits are enforced by the contract, not a server. Live demo on GIWA testnet.">
+<title>ZIPSA – 허락한 만큼만 결제하는 AI 결제 인프라</title>
+<meta name="description" content="AI가 대신 결제해도 통제권은 나에게. 결제 주체와 승인 한도, 시점을 기와체인에 기록합니다. GIWA 테스트넷 라이브 데모.">
 <link rel="canonical" href="https://zipsa.xyz/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ZIPSA – When an agent acts, who is accountable?">
-<meta property="og:description" content="Agents get a ZIPSA Pass instead of a card. Limits enforced by contract, owner can revoke anytime. Try the live demo on GIWA testnet.">
+<meta property="og:title" content="ZIPSA – 허락한 만큼만 결제하고, 내역은 투명하게">
+<meta property="og:description" content="AI가 대신 결제해도 통제권은 나에게. 결제 주체와 승인 한도, 시점을 기와체인에 기록합니다. GIWA 테스트넷 라이브 데모.">
 <meta property="og:url" content="https://zipsa.xyz/">
 <meta property="og:image" content="https://zipsa.xyz/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -262,8 +262,9 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Live on GIWA Sepolia</p>
-      <h1 class="display"><span class="en">When an agent acts,<br>who is accountable?</span><span class="ko">AI 에이전트의 실행,<br>책임은 누구에게 있을까요?</span></h1>
-      <p class="lead"><span class="en">ZIPSA binds every agent execution to an owner verified through exchange KYC. Limits are enforced by the contract, not a server, and the binding is checked again at every execution. Non-custodial.</span><span class="ko">ZIPSA는 에이전트의 모든 실행을 거래소 KYC로 확인된 소유자에게 묶습니다. 한도는 서버가 아니라 컨트랙트가 강제하고, 그 연결은 실행할 때마다 다시 확인됩니다. 자금은 소유자 지갑을 떠나지 않습니다.</span></p>
+      <h1 class="display"><span class="en">Pay only what you allow.<br>Every payment on record.</span><span class="ko">허락한 만큼만 결제하고,<br>내역은 투명하게.</span></h1>
+      <p class="lead"><span class="en">Even when AI pays for you, you stay in control. Check your agent's payment record on GIWA yourself.</span><span class="ko">AI가 대신 결제해도 통제권은 나에게 있습니다. 내 AI의 결제 기록을 기와체인에서 직접 확인하세요.</span></p>
+      <p class="lead" style="margin-top:12px;font-size:16px;opacity:.78"><span class="en">Card issuers cannot tell whose AI made a payment. ZIPSA records the payer, the approved limit and the time on GIWA.</span><span class="ko">기존 카드사는 어떤 사용자의 AI가 결제했는지 알지 못합니다. ZIPSA는 결제 주체와 승인 한도, 시점을 기와체인에 기록합니다.</span></p>
       <div class="cta">
         <a class="btn primary" href="https://demo.zipsa.xyz" target="_blank" rel="noopener"><span class="en">Try the live demo</span><span class="ko">라이브 데모 열기</span><span class="arr">↗</span></a>
         <a class="btn ghost" href="#evidence"><span class="en">See the evidence</span><span class="ko">증거 보기</span></a>
@@ -280,7 +281,8 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
   <section class="sec" id="problem">
     <div class="wrap">
       <p class="eyebrow"><span class="en">The problem</span><span class="ko">문제</span></p>
-      <h2><span class="en">It usually starts like this.</span><span class="ko">사고는 대개 이렇게 시작됩니다.</span></h2>
+      <h2><span class="en">When an agent acts, who is accountable?</span><span class="ko">AI 에이전트의 실행, 책임은 누구에게 있을까요?</span></h2>
+      <p class="lead" style="margin-top:14px"><span class="en">It usually starts like this.</span><span class="ko">사고는 대개 이렇게 시작됩니다.</span></p>
       <ol class="scene">
         <li class="rv"><span class="k">1</span><span class="en">An agent has executed hundreds of payments.</span><span class="ko">에이전트가 결제를 수백 건 실행했습니다.</span></li>
         <li class="rv"><span class="k">2</span><span class="en">Its key has leaked, or a prompt told it to send everything somewhere else.</span><span class="ko">키가 유출됐거나, 프롬프트 한 줄이 잔액을 다른 곳으로 보내라고 했습니다.</span></li>
@@ -315,7 +317,7 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
           <tr><td><span class="en">If leaked</span><span class="ko">유출 시</span></td><td><span class="en">Anyone can use it</span><span class="ko">누구나 사용 가능</span></td><td><span class="en">Total loss</span><span class="ko">전액 손실</span></td><td><span class="en">Unusable outside the bound agent</span><span class="ko">바인딩된 에이전트 외 사용 불가</span></td></tr>
           <tr><td><span class="en">Who enforces the limit</span><span class="ko">한도 강제 주체</span></td><td><span class="en">Issuer's server</span><span class="ko">발급사 서버</span></td><td><span class="en">No one</span><span class="ko">없음</span></td><td><span class="en">Onchain contract</span><span class="ko">온체인 컨트랙트</span></td></tr>
           <tr><td><span class="en">Who revokes</span><span class="ko">철회 주체</span></td><td><span class="en">Issuer</span><span class="ko">발급사</span></td><td><span class="en">Impossible</span><span class="ko">불가</span></td><td><span class="en">Owner, one transaction</span><span class="ko">소유자, 트랜잭션 1건</span></td></tr>
-          <tr><td><span class="en">Who is accountable</span><span class="ko">책임자</span></td><td><span class="en">Account holder</span><span class="ko">계정 명의자</span></td><td><span class="en">Unknown</span><span class="ko">알 수 없음</span></td><td><span class="en">Owner verified by exchange KYC</span><span class="ko">거래소 KYC로 확인된 소유자</span></td></tr>
+          <tr><td><span class="en">Who is accountable</span><span class="ko">책임자</span></td><td><span class="en">Account holder</span><span class="ko">계정 명의자</span></td><td><span class="en">Unknown</span><span class="ko">알 수 없음</span></td><td><span class="en">Owner with a Dojang record of customer verification</span><span class="ko">도장으로 고객확인이 기록된 소유자</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -326,7 +328,7 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
     <div class="wrap">
       <p class="eyebrow"><span class="en">How it works</span><span class="ko">작동 방식</span></p>
       <h2><span class="en">Limits enforced by contract, not by a server.</span><span class="ko">한도는 서버가 아니라 컨트랙트가 강제합니다.</span></h2>
-      <p class="lead" style="margin-top:18px"><span class="en">And accountability is checked at every execution, not just when permission is granted.</span><span class="ko">그리고 책임은 권한을 줄 때 한 번이 아니라, 실행할 때마다 확인합니다.</span></p>
+      <p class="lead" style="margin-top:18px"><span class="en">ZIPSA binds every agent execution to an owner whose address carries a Dojang record of customer verification. That link is checked at every execution, not just when permission is granted. Funds never leave the owner's wallet.</span><span class="ko">ZIPSA는 에이전트의 모든 실행을, 도장으로 고객확인 사실이 기록된 소유자에게 묶습니다. 그 연결은 권한을 줄 때 한 번이 아니라 실행할 때마다 다시 확인합니다. 자금은 소유자 지갑을 떠나지 않습니다.</span></p>
       <div class="flow rv" role="img" aria-label="Owner account signs a policy; the agent redeems; the contract executes inside the policy or reverts outside it.">
         <div class="node"><b><span class="en">Owner</span><span class="ko">소유자</span></b><span><span class="en">Dojang-verified · EIP-7702</span><span class="ko">도장 인증 · EIP-7702</span></span></div>
         <div class="arrow">→</div>
@@ -338,7 +340,7 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
         <div class="card rv">
           <h3><span class="en">Attribution</span><span class="ko">귀속</span></h3>
           <p class="one"><span class="en">This agent answers to this person.</span><span class="ko">이 에이전트의 책임자는 이 사람입니다.</span></p>
-          <p><span class="en">A binding registry links agent to owner with two-step consent. The owner's identity is anchored in exchange KYC through GIWA's Dojang attestation, and both the verification and the binding are re-checked at every execution.</span><span class="ko">소유자와 에이전트가 양쪽 다 서명해야 바인딩이 성립합니다. 소유자의 신원은 GIWA 도장(Dojang)이 확인한 거래소 KYC를 근거로 하며, 인증 상태와 바인딩은 실행 요청마다 다시 확인합니다.</span></p>
+          <p><span class="en">A binding registry links agent to owner with two-step consent. The owner's address carries a customer-verification record issued through GIWA's Dojang attestation, and both that record and the binding are re-checked at every execution.</span><span class="ko">소유자와 에이전트가 양쪽 다 서명해야 바인딩이 성립합니다. 소유자 주소가 고객확인을 받았다는 사실은 GIWA 도장(Dojang)에 기록돼 있으며, 그 기록과 바인딩은 실행 요청마다 다시 확인합니다.</span></p>
         </div>
         <div class="card rv">
           <h3><span class="en">Enforcement</span><span class="ko">강제</span></h3>
@@ -491,7 +493,7 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
       <p class="eyebrow"><span class="en">For institutions</span><span class="ko">기관</span></p>
       <h2><span class="en">Three questions every audit asks.</span><span class="ko">감사에서 받는 세 가지 질문.</span></h2>
       <p class="lead" style="margin-top:20px"><span class="en">When an automated system starts executing subscriptions, orders or settlement on a client's behalf, compliance will ask: who is the customer behind this execution, how do we prove a control existed, and can the record be altered. ZIPSA produces those three answers onchain at every execution. Identity from institutional or exchange KYC, control from the contract, evidence from the chain.</span><span class="ko">자동화 주체가 고객 대신 청약·주문·정산을 실행하게 되면, 준법감시는 세 가지를 묻게 됩니다. 이 실행의 고객은 누구인가, 통제가 있었다는 것을 어떻게 증명하나, 그 기록은 고칠 수 없는가. ZIPSA는 그 세 답을 실행할 때마다 온체인에 만듭니다. 신원은 기관 KYC 또는 거래소 KYC에, 통제는 컨트랙트에, 증거는 체인에 둡니다.</span></p>
-      <div class="reg"><span class="en">Putting a daily limit on a bot wallet is already free. Where things stop is elsewhere: if you cannot prove who legally owns that wallet, exchange deposits, withdrawals and travel-rule checks stall. ZIPSA binds the bot wallet onchain to an owner verified by exchange KYC, re-checks that link at every execution, and makes it queryable.</span><span class="ko">봇 지갑에 하루 한도를 거는 것은 이미 무료로 할 수 있습니다. 막히는 지점은 다른 데 있습니다. 그 지갑의 법적 소유자가 누구인지 증명하지 못하면 거래소 입출금과 트래블룰 확인에서 멈춥니다. ZIPSA는 봇 지갑을 거래소 KYC로 검증된 소유자에게 온체인으로 묶고, 실행할 때마다 그 연결을 다시 확인하며, 그 사실을 조회할 수 있게 합니다.</span></div>
+      <div class="reg"><span class="en">Putting a daily limit on a bot wallet is already free. Where things stop is elsewhere: if you cannot prove who legally owns that wallet, exchange deposits, withdrawals and travel-rule checks stall. ZIPSA binds the bot wallet onchain to an owner whose address carries a Dojang record of customer verification, re-checks that link at every execution, and makes it queryable.</span><span class="ko">봇 지갑에 하루 한도를 거는 것은 이미 무료로 할 수 있습니다. 막히는 지점은 다른 데 있습니다. 그 지갑의 법적 소유자가 누구인지 증명하지 못하면 거래소 입출금과 트래블룰 확인에서 멈춥니다. ZIPSA는 봇 지갑을 도장으로 고객확인 사실이 기록된 소유자에게 온체인으로 묶고, 실행할 때마다 그 연결을 다시 확인하며, 그 사실을 조회할 수 있게 합니다.</span></div>
       <div class="qa">
         <div class="faq">
           <details><summary><span class="en">Isn't this for retail users?</span><span class="ko">리테일용 아닌가요?</span></summary><p><span class="en">No. It answers the three questions compliance asks when an automated system executes inside an institution.</span><span class="ko">아닙니다. 기관 내부의 자동화 시스템이 거래를 실행할 때 준법감시 부서가 묻는 세 가지 질문에 답하기 위한 것입니다.</span></p></details>
