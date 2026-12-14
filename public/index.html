@@ -270,8 +270,8 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
         <a class="btn ghost" href="#evidence"><span class="en">See the evidence</span><span class="ko">증거 보기</span></a>
       </div>
       <div class="stats">
-        <div class="stat rv"><div class="n tn" data-count="16">0</div><div class="l"><span class="en">contracts deployed and source-verified on GIWA Sepolia</span><span class="ko">GIWA Sepolia에 배포·소스 검증된 컨트랙트</span></div></div>
-        <div class="stat rv"><div class="n tn" data-count="120">0</div><div class="l"><span class="en">contract tests, including live-chain fork tests</span><span class="ko">컨트랙트 테스트, 실체인 포크 테스트 포함</span></div></div>
+        <div class="stat rv"><div class="n tn" data-count="18">0</div><div class="l"><span class="en">contracts deployed and source-verified on GIWA Sepolia</span><span class="ko">GIWA Sepolia에 배포·소스 검증된 컨트랙트</span></div></div>
+        <div class="stat rv"><div class="n tn" data-count="201">0</div><div class="l"><span class="en">contract tests, including live-chain fork tests</span><span class="ko">컨트랙트 테스트, 실체인 포크 테스트 포함</span></div></div>
         <div class="stat rv"><div class="n tn pass">0<small>tKRW</small></div><div class="l"><span class="en">moved outside a limit, across every recorded attempt</span><span class="ko">한도 밖으로 이동한 금액, 기록된 모든 시도 기준</span></div></div>
       </div>
     </div>
@@ -393,9 +393,9 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
       <p class="eyebrow"><span class="en">Evidence</span><span class="ko">증거</span></p>
       <h2><span class="en">Running on GIWA Sepolia today.</span><span class="ko">GIWA Sepolia에서 지금 작동하고 있습니다.</span></h2>
       <ul class="facts">
-        <li class="rv"><b>16</b> <span class="en">contracts deployed and source-verified on Blockscout, including the PaymentGate and auto top-up enforcers added in November.</span><span class="ko">개 컨트랙트를 배포하고 Blockscout에서 소스를 검증했습니다. 11월에 추가한 결제 게이트와 자동 충전 enforcer를 포함합니다.</span></li>
+        <li class="rv"><b>18</b> <span class="en">contracts deployed and source-verified on Blockscout, including the PaymentGate and auto top-up enforcers added in November, and the spend-backed top-up enforcer and recipient allowlist enforcer added in December.</span><span class="ko">개 컨트랙트를 배포하고 Blockscout에서 소스를 검증했습니다. 11월에 추가한 결제 게이트와 자동 충전 enforcer, 12월에 추가한 지출 증명 충전 enforcer와 수신처 허용 목록 enforcer를 포함합니다.</span></li>
         <li class="rv"><span class="en">Built on the audited <b>MetaMask Delegation Framework v1.3.0</b> with zero lines of custom account code. ERC-7710 delegation, EIP-7702 accounts.</span><span class="ko">보안 감사를 마친 <b>MetaMask Delegation Framework v1.3.0</b> 위에 만들었고 계정 코드는 직접 작성하지 않았습니다. ERC-7710 위임, EIP-7702 계정.</span></li>
-        <li class="rv"><b>120</b> <span class="en">contract tests plus 51 package tests. Fork tests run against the pinned live chain.</span><span class="ko">개 컨트랙트 테스트와 51개 패키지 테스트. 포크 테스트는 실체인 블록에 고정해 돌립니다.</span></li>
+        <li class="rv"><b>201</b> <span class="en">contract tests plus 75 package tests. Fork tests run against the pinned live chain.</span><span class="ko">개 컨트랙트 테스트와 75개 패키지 테스트. 포크 테스트는 실체인 블록에 고정해 돌립니다.</span></li>
         <li class="rv"><span class="en">Two full cycles mined on the live testnet: the July cycle below, and a November cycle with auto top-up and the payment gate, visible live in the demo feed.</span><span class="ko">실체인에서 두 번의 전 사이클을 채굴했습니다. 아래 7월 사이클과, 자동 충전·결제 게이트가 포함된 11월 사이클(데모의 실시간 기록에서 확인).</span></li>
       </ul>
 
@@ -457,8 +457,10 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
             <tr><td><b><span class="en">Verified recipient · bound agent check</span><span class="ko">수신처 인증 · 바인딩 검증</span></b><span>DojangCaveatEnforcer</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x8C9c8437C27003f3d86F438c7147668d9cC5948C" target="_blank" rel="noopener">0x8C9c8437C27003f3d86F438c7147668d9cC5948C</a></td></tr>
             <tr><td><b><span class="en">Per-payment cap</span><span class="ko">건당 한도</span></b><span>JipsaPerTxCapEnforcer</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0xdea5DF3357e0EEf6A841d3639d115eb57b42B642" target="_blank" rel="noopener">0xdea5DF3357e0EEf6A841d3639d115eb57b42B642</a></td></tr>
             <tr><td><b><span class="en">Same-owner check</span><span class="ko">동일 소유자 검증</span></b><span>BoundDelegatorEnforcer</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0xeBF1D1C0f1D982f7FeFB6aE0d84bcceF6E6c636f" target="_blank" rel="noopener">0xeBF1D1C0f1D982f7FeFB6aE0d84bcceF6E6c636f</a></td></tr>
+            <tr><td><b><span class="en">Recipient allowlist</span><span class="ko">수신처 허용 목록</span></b><span>AllowedRecipientEnforcer</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x9E11AaeC60DAb8381958cd39C55fC7Cf18d31f1B" target="_blank" rel="noopener">0x9E11AaeC60DAb8381958cd39C55fC7Cf18d31f1B</a></td></tr>
             <tr><td><b><span class="en">Payment gate</span><span class="ko">결제 게이트</span></b><span>PaymentGate</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0xF188B4261CC1AA1491a234Ebc5c7E4E9854f0d38" target="_blank" rel="noopener">0xF188B4261CC1AA1491a234Ebc5c7E4E9854f0d38</a></td></tr>
             <tr><td><b><span class="en">Top-up condition</span><span class="ko">충전 조건</span></b><span>RefillThresholdEnforcer</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x7BA5Ef6dFb5712db79A4802FE16B31389242b95C" target="_blank" rel="noopener">0x7BA5Ef6dFb5712db79A4802FE16B31389242b95C</a></td></tr>
+            <tr><td><b><span class="en">Spend-backed top-up condition</span><span class="ko">지출 증명 충전 조건</span></b><span>SpendBackedRefillEnforcer</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0xF3734150AbC70A21d92f67B8d0B0dAd8f27476c6" target="_blank" rel="noopener">0xF3734150AbC70A21d92f67B8d0B0dAd8f27476c6</a></td></tr>
             <tr><td><b><span class="en">Top-up count limit</span><span class="ko">충전 횟수 한도</span></b><span>LimitedCallsEnforcer</span></td><td><a href="https://sepolia-explorer.giwa.io/address/0x96efFEEe819Db13e6bb0A63F2057dF0Eca204533" target="_blank" rel="noopener">0x96efFEEe819Db13e6bb0A63F2057dF0Eca204533</a></td></tr>
           </tbody>
         </table>
@@ -543,7 +545,7 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
       <h2><span class="en">Where it stands.</span><span class="ko">지금 어디까지 왔는가.</span></h2>
       <div class="road">
         <div class="now"><h3>Now</h3><ul>
-          <li><span class="en">16 contracts verified on GIWA Sepolia</span><span class="ko">GIWA Sepolia 컨트랙트 16개 검증</span></li>
+          <li><span class="en">18 contracts verified on GIWA Sepolia</span><span class="ko">GIWA Sepolia 컨트랙트 18개 검증</span></li>
           <li><span class="en">Dojang-anchored owner binding, checked at every execution</span><span class="ko">도장 기반 소유자 바인딩, 실행마다 확인</span></li>
           <li><span class="en">Payment gate and auto top-up from the main wallet</span><span class="ko">결제 게이트와 메인 월렛 자동 충전</span></li>
           <li><span class="en">Public live demo with red-team lab</span><span class="ko">레드팀 랩이 있는 공개 라이브 데모</span></li>
