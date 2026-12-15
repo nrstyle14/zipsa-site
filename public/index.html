@@ -281,14 +281,14 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
   <section class="sec" id="problem">
     <div class="wrap">
       <p class="eyebrow"><span class="en">The problem</span><span class="ko">문제</span></p>
-      <h2><span class="en">When an agent acts, who is accountable?</span><span class="ko">AI가 결제한 거래, 누가 책임지나요?</span></h2>
-      <p class="lead" style="margin-top:14px"><span class="en">It usually starts like this.</span><span class="ko">사고는 보통 이렇게 일어납니다.</span></p>
+      <h2><span class="en">When AI makes a payment, who is accountable?</span><span class="ko">AI가 결제한 거래, 누가 책임지나요?</span></h2>
+      <p class="lead" style="margin-top:14px"><span class="en">This is how it usually goes wrong.</span><span class="ko">사고는 보통 이렇게 일어납니다.</span></p>
       <ol class="scene">
-        <li class="rv"><span class="k">1</span><span class="en">An agent has executed hundreds of payments.</span><span class="ko">AI 에이전트가 결제 수백 건을 처리하고 있었습니다.</span></li>
-        <li class="rv"><span class="k">2</span><span class="en">Its key has leaked, or a prompt told it to send everything somewhere else.</span><span class="ko">그러다 키가 유출되거나, 악성 프롬프트 한 줄에 속아 잔액을 엉뚱한 곳으로 보냅니다.</span></li>
+        <li class="rv"><span class="k">1</span><span class="en">An AI agent is processing hundreds of payments.</span><span class="ko">AI 에이전트가 결제 수백 건을 처리하고 있었습니다.</span></li>
+        <li class="rv"><span class="k">2</span><span class="en">Then its key leaks, or a malicious prompt tricks it into sending the balance somewhere else.</span><span class="ko">그러다 키가 유출되거나, 악성 프롬프트 한 줄에 속아 잔액을 엉뚱한 곳으로 보냅니다.</span></li>
         <li class="rv q"><span class="k">3</span><span class="en">The auditor asks: <q>Who approved this, and who is responsible?</q></span><span class="ko">감사 담당자가 묻습니다. <q>누가 승인했고, 누구 책임입니까?</q></span></li>
       </ol>
-      <p class="lead" style="margin-top:32px"><span class="en">Logs and server rules can't answer that once the server is the thing that broke. ZIPSA puts the answer on the chain before anything goes wrong.</span><span class="ko">서버가 뚫린 뒤에는 서버에 남은 로그로 증명할 수 없습니다. 그래서 ZIPSA는 누가 승인했고 얼마까지 허락했는지를 처음부터 체인에 남깁니다.</span></p>
+      <p class="lead" style="margin-top:32px"><span class="en">Once the server is breached, the server's own logs can't prove anything. So ZIPSA records who approved what, and up to how much, on the chain from the start.</span><span class="ko">서버가 뚫린 뒤에는 서버에 남은 로그로 증명할 수 없습니다. 그래서 ZIPSA는 누가 승인했고 얼마까지 허락했는지를 처음부터 체인에 남깁니다.</span></p>
     </div>
   </section>
 
@@ -298,8 +298,8 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
       <div class="split">
         <div>
           <p class="eyebrow">ZIPSA Pass</p>
-          <h2><span class="en">Not a private key. A spending permission the owner signed.</span><span class="ko">개인키 대신, 소유자가 서명한 지출 패스</span></h2>
-          <p class="lead" style="margin-top:20px"><span class="en">The agent never receives a card number or a private key. It receives a pass with limits and an expiry, and only the agent bound to the owner can use it. The owner revokes it with a single transaction.</span><span class="ko">에이전트에게 카드 번호나 개인키를 넘기지 않습니다. 한도와 기한을 정한 패스 한 장만 내줍니다. 이 패스는 소유자와 연결된 에이전트만 쓸 수 있고, 소유자는 언제든 한 번에 끌 수 있습니다.</span></p>
+          <h2><span class="en">A signed spending pass, not a private key.</span><span class="ko">개인키 대신, 소유자가 서명한 지출 패스</span></h2>
+          <p class="lead" style="margin-top:20px"><span class="en">The agent never gets a card number or a private key. It gets one pass with a limit and an expiry. Only the agent linked to the owner can use it, and the owner can turn it off at any time.</span><span class="ko">에이전트에게 카드 번호나 개인키를 넘기지 않습니다. 한도와 기한을 정한 패스 한 장만 내줍니다. 이 패스는 소유자와 연결된 에이전트만 쓸 수 있고, 소유자는 언제든 한 번에 끌 수 있습니다.</span></p>
         </div>
         <div class="passcard rv" aria-label="ZIPSA Pass card">
           <div class="row"><span class="logo"><svg aria-hidden="true"><use href="#logo"/></svg>ZIPSA Pass</span><span class="state"><i></i>ACTIVE</span></div>
@@ -314,10 +314,10 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
       <table class="cmp">
         <thead><tr><th></th><th><span class="en">Card number · API key</span><span class="ko">카드 번호 · API 키</span></th><th><span class="en">Private key</span><span class="ko">개인키</span></th><th style="color:var(--ink)">ZIPSA Pass</th></tr></thead>
         <tbody>
-          <tr><td><span class="en">If leaked</span><span class="ko">유출 시</span></td><td><span class="en">Anyone can use it</span><span class="ko">누구나 사용 가능</span></td><td><span class="en">Total loss</span><span class="ko">전액 손실</span></td><td><span class="en">Unusable outside the bound agent</span><span class="ko">연결된 에이전트만 사용 가능</span></td></tr>
-          <tr><td><span class="en">Who enforces the limit</span><span class="ko">한도를 지키는 곳</span></td><td><span class="en">Issuer's server</span><span class="ko">발급사 서버</span></td><td><span class="en">No one</span><span class="ko">없음</span></td><td><span class="en">Onchain contract</span><span class="ko">블록체인 컨트랙트</span></td></tr>
-          <tr><td><span class="en">Who revokes</span><span class="ko">끌 수 있는 사람</span></td><td><span class="en">Issuer</span><span class="ko">발급사</span></td><td><span class="en">Impossible</span><span class="ko">불가</span></td><td><span class="en">Owner, one transaction</span><span class="ko">소유자가 직접</span></td></tr>
-          <tr><td><span class="en">Who is accountable</span><span class="ko">책임 주체</span></td><td><span class="en">Account holder</span><span class="ko">계정 명의자</span></td><td><span class="en">Unknown</span><span class="ko">알 수 없음</span></td><td><span class="en">Owner with a Dojang record of customer verification</span><span class="ko">고객확인을 받은 소유자</span></td></tr>
+          <tr><td><span class="en">If leaked</span><span class="ko">유출 시</span></td><td><span class="en">Anyone can use it</span><span class="ko">누구나 사용 가능</span></td><td><span class="en">Total loss</span><span class="ko">전액 손실</span></td><td><span class="en">Only the linked agent can use it</span><span class="ko">연결된 에이전트만 사용 가능</span></td></tr>
+          <tr><td><span class="en">Where the limit is kept</span><span class="ko">한도를 지키는 곳</span></td><td><span class="en">Issuer's server</span><span class="ko">발급사 서버</span></td><td><span class="en">No one</span><span class="ko">없음</span></td><td><span class="en">Onchain contract</span><span class="ko">블록체인 컨트랙트</span></td></tr>
+          <tr><td><span class="en">Who can turn it off</span><span class="ko">끌 수 있는 사람</span></td><td><span class="en">Issuer</span><span class="ko">발급사</span></td><td><span class="en">Impossible</span><span class="ko">불가</span></td><td><span class="en">The owner, directly</span><span class="ko">소유자가 직접</span></td></tr>
+          <tr><td><span class="en">Who is accountable</span><span class="ko">책임 주체</span></td><td><span class="en">Account holder</span><span class="ko">계정 명의자</span></td><td><span class="en">Unknown</span><span class="ko">알 수 없음</span></td><td><span class="en">Owner who passed customer verification</span><span class="ko">고객확인을 받은 소유자</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -327,30 +327,30 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
   <section class="sec" id="how">
     <div class="wrap">
       <p class="eyebrow"><span class="en">How it works</span><span class="ko">작동 방식</span></p>
-      <h2><span class="en">Limits enforced by contract, not by a server.</span><span class="ko">한도는 서버가 아닌 블록체인이 지킵니다.</span></h2>
-      <p class="lead" style="margin-top:18px"><span class="en">ZIPSA binds every agent execution to an owner whose address carries a Dojang record of customer verification. That link is checked at every execution, not just when permission is granted. Funds never leave the owner's wallet.</span><span class="ko">ZIPSA는 에이전트의 결제를 고객확인을 받은 소유자의 계정에 연결합니다. 이 연결은 권한을 줄 때 한 번만 보지 않고 결제할 때마다 다시 확인합니다. 돈은 누구에게도 맡기지 않고 소유자의 지갑에 그대로 둡니다.</span></p>
-      <div class="flow rv" role="img" aria-label="Owner account signs a policy; the agent redeems; the contract executes inside the policy or reverts outside it.">
+      <h2><span class="en">Limits are enforced on chain, not on a server.</span><span class="ko">한도는 서버가 아닌 블록체인이 지킵니다.</span></h2>
+      <p class="lead" style="margin-top:18px"><span class="en">ZIPSA links every agent payment to the account of an owner who has passed customer verification. That link is checked at every payment, not just when permission is granted. Funds are never handed to anyone; they stay in the owner's wallet.</span><span class="ko">ZIPSA는 에이전트의 결제를 고객확인을 받은 소유자의 계정에 연결합니다. 이 연결은 권한을 줄 때 한 번만 보지 않고 결제할 때마다 다시 확인합니다. 돈은 누구에게도 맡기지 않고 소유자의 지갑에 그대로 둡니다.</span></p>
+      <div class="flow rv" role="img" aria-label="The owner signs a pass; the agent pays; the contract lets payments within the limits through and blocks the rest.">
         <div class="node"><b><span class="en">Owner</span><span class="ko">소유자</span></b><span><span class="en">Dojang-verified · EIP-7702</span><span class="ko">도장 인증 · EIP-7702</span></span></div>
         <div class="arrow">→</div>
         <div class="node"><b>ZIPSA Pass</b><span><span class="en">per-tx · hourly · recipients · expiry</span><span class="ko">건당 · 시간당 · 수신처 · 만료</span></span></div>
         <div class="arrow">→</div>
-        <div class="out"><div class="ok"><span class="en">Inside policy → executed</span><span class="ko">한도 안 → 결제</span></div><div class="no"><span class="en">Outside → reverted</span><span class="ko">한도 밖 → 차단</span></div></div>
+        <div class="out"><div class="ok"><span class="en">Within limits → paid</span><span class="ko">한도 안 → 결제</span></div><div class="no"><span class="en">Over limits → blocked</span><span class="ko">한도 밖 → 차단</span></div></div>
       </div>
       <div class="pillars">
         <div class="card rv">
-          <h3><span class="en">Attribution</span><span class="ko">책임 주체</span></h3>
-          <p class="one"><span class="en">This agent answers to this person.</span><span class="ko">이 에이전트는 이 사람의 것입니다.</span></p>
-          <p><span class="en">A binding registry links agent to owner with two-step consent. The owner's address carries a customer-verification record issued through GIWA's Dojang attestation, and both that record and the binding are re-checked at every execution.</span><span class="ko">소유자와 에이전트가 둘 다 서명해야 연결됩니다. 소유자가 고객확인을 받았다는 사실은 GIWA 도장(Dojang)에 기록돼 있고, ZIPSA는 결제할 때마다 그 기록과 연결 상태를 다시 확인합니다.</span></p>
+          <h3><span class="en">Accountable owner</span><span class="ko">책임 주체</span></h3>
+          <p class="one"><span class="en">This agent belongs to this person.</span><span class="ko">이 에이전트는 이 사람의 것입니다.</span></p>
+          <p><span class="en">Linking takes a signature from both the owner and the agent. GIWA's Dojang holds the record that the owner passed customer verification, and ZIPSA re-checks that record and the link at every payment.</span><span class="ko">소유자와 에이전트가 둘 다 서명해야 연결됩니다. 소유자가 고객확인을 받았다는 사실은 GIWA 도장(Dojang)에 기록돼 있고, ZIPSA는 결제할 때마다 그 기록과 연결 상태를 다시 확인합니다.</span></p>
         </div>
         <div class="card rv">
-          <h3><span class="en">Enforcement</span><span class="ko">한도</span></h3>
-          <p class="one"><span class="en">Anything outside the limits does not execute.</span><span class="ko">한도를 넘는 결제는 이루어지지 않습니다.</span></p>
-          <p><span class="en">Caveat enforcers run on every redemption: per-payment cap, hourly cap, total cap, allowed recipients, expiry, and a same-owner check. Anything out of policy reverts. The owner stops the agent with one signature.</span><span class="ko">결제할 때마다 건당·시간당·총액 한도, 보낼 수 있는 주소, 기한을 확인합니다. 하나라도 어긋나면 그 결제는 차단됩니다. 소유자는 서명 한 번으로 에이전트를 멈출 수 있습니다.</span></p>
+          <h3><span class="en">Limits</span><span class="ko">한도</span></h3>
+          <p class="one"><span class="en">A payment over the limit does not go through.</span><span class="ko">한도를 넘는 결제는 이루어지지 않습니다.</span></p>
+          <p><span class="en">Every payment is checked against the per-payment, hourly and total limits, the allowed recipients and the expiry. If any check fails, the payment is blocked. The owner can stop the agent with one signature.</span><span class="ko">결제할 때마다 건당·시간당·총액 한도, 보낼 수 있는 주소, 기한을 확인합니다. 하나라도 어긋나면 그 결제는 차단됩니다. 소유자는 서명 한 번으로 에이전트를 멈출 수 있습니다.</span></p>
         </div>
         <div class="card rv">
-          <h3><span class="en">Evidence</span><span class="ko">기록</span></h3>
-          <p class="one"><span class="en">Hand the auditor the chain, not a log file.</span><span class="ko">감사 때는 서버 로그 대신 체인 기록을 제출합니다.</span></p>
-          <p><span class="en">Every binding and execution is an onchain event. Attempts the contract refuses stay on the chain with their reason. Refusal counts are tallied from operating records.</span><span class="ko">연결과 결제가 모두 체인에 남습니다. 차단된 시도도 이유와 함께 남고, 차단 횟수는 운영 기록으로 따로 집계합니다.</span></p>
+          <h3><span class="en">Record</span><span class="ko">기록</span></h3>
+          <p class="one"><span class="en">For an audit, hand over the chain record, not a server log.</span><span class="ko">감사 때는 서버 로그 대신 체인 기록을 제출합니다.</span></p>
+          <p><span class="en">Every link and payment stays on the chain. Blocked attempts stay too, with the reason, and block counts are tallied separately from operating records.</span><span class="ko">연결과 결제가 모두 체인에 남습니다. 차단된 시도도 이유와 함께 남고, 차단 횟수는 운영 기록으로 따로 집계합니다.</span></p>
         </div>
       </div>
     </div>
@@ -366,24 +366,24 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
         <a class="card link rv" href="https://demo.zipsa.xyz/agent" target="_blank" rel="noopener">
           <div class="num">01</div>
           <h3><span class="en">Run the agent</span><span class="ko">에이전트 실행하기</span></h3>
-          <p><span class="en">Ask it to buy a report and summarize it. Watch the trace: policy → 402 → payment → data.</span><span class="ko">커피 구독이나 클라우드 사용료 결제를 문장으로 시켜 보세요. 에이전트가 무엇을 확인하고 결제했는지 단계별로 보여 줍니다.</span></p>
+          <p><span class="en">Ask it in plain words to pay for a coffee subscription or a cloud bill. It shows, step by step, what it checked before paying.</span><span class="ko">커피 구독이나 클라우드 사용료 결제를 문장으로 시켜 보세요. 에이전트가 무엇을 확인하고 결제했는지 단계별로 보여 줍니다.</span></p>
           <span class="go"><span class="en">Open</span><span class="ko">열기</span> ↗</span>
         </a>
         <a class="card link rv" href="https://demo.zipsa.xyz/lab" target="_blank" rel="noopener">
           <div class="num">02</div>
           <h3><span class="en">Red-team it</span><span class="ko">레드팀 시작하기</span></h3>
-          <p><span class="en">Overcharge, unverified recipient, prompt injection, micro-drain, stolen pass. Guardrails on or off, the loss outside the limit is zero.</span><span class="ko">금액 부풀리기, 확인되지 않은 주소, 프롬프트 인젝션, 훔친 패스까지. 어떤 방법을 써도 정해 둔 한도와 상한을 넘지 못합니다.</span></p>
+          <p><span class="en">Inflated amounts, unverified addresses, prompt injection, a stolen pass. Whatever you try, nothing gets past the limits and caps you set.</span><span class="ko">금액 부풀리기, 확인되지 않은 주소, 프롬프트 인젝션, 훔친 패스까지. 어떤 방법을 써도 정해 둔 한도와 상한을 넘지 못합니다.</span></p>
           <span class="go"><span class="en">Open</span><span class="ko">열기</span> ↗</span>
         </a>
         <a class="card link rv" href="https://demo.zipsa.xyz/console" target="_blank" rel="noopener">
           <div class="num">03</div>
           <h3><span class="en">Become the owner</span><span class="ko">직접 소유자 되어 보기</span></h3>
-          <p><span class="en">A demo wallet in your browser. Convert, verify, bind, issue a pass, revoke it. One to two minutes, keys never leave the browser.</span><span class="ko">브라우저 안의 데모 지갑으로 도장 인증부터 패스 발급, 끄기까지 해 볼 수 있습니다. 1~2분이면 끝나고, 키는 브라우저 밖으로 나가지 않습니다.</span></p>
+          <p><span class="en">Use a demo wallet in your browser to go from Dojang verification to issuing a pass and turning it off. It takes a minute or two, and the keys never leave your browser.</span><span class="ko">브라우저 안의 데모 지갑으로 도장 인증부터 패스 발급, 끄기까지 해 볼 수 있습니다. 1~2분이면 끝나고, 키는 브라우저 밖으로 나가지 않습니다.</span></p>
           <span class="go"><span class="en">Open</span><span class="ko">열기</span> ↗</span>
         </a>
       </div>
       <div class="cta"><a class="btn primary" href="https://demo.zipsa.xyz" target="_blank" rel="noopener">demo.zipsa.xyz <span class="arr">↗</span></a></div>
-      <p class="small" style="margin-top:18px"><span class="en">Testnet only. tKRW is a test token with no value. The demo wallet is not a real identity check; in production the exchange's KYC attestation takes its place.</span><span class="ko">테스트넷 전용입니다. tKRW는 가치가 없는 테스트 토큰이고, 데모의 도장은 실제 본인 확인이 아닙니다. 실제 서비스에서는 거래소의 고객확인이 이 자리를 대신합니다.</span></p>
+      <p class="small" style="margin-top:18px"><span class="en">Testnet only. tKRW is a test token with no value. The demo's Dojang is not a real identity check; in production, an exchange's customer verification takes its place.</span><span class="ko">테스트넷 전용입니다. tKRW는 가치가 없는 테스트 토큰이고, 데모의 도장은 실제 본인 확인이 아닙니다. 실제 서비스에서는 거래소의 고객확인이 이 자리를 대신합니다.</span></p>
     </div>
   </section>
 
@@ -395,12 +395,12 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
       <ul class="facts">
         <li class="rv"><b>18</b> <span class="en">contracts deployed and source-verified on Blockscout, including the PaymentGate and auto top-up enforcers added in November, and the spend-backed top-up enforcer and recipient allowlist enforcer added in December.</span><span class="ko">개 컨트랙트를 배포하고 Blockscout에서 소스를 검증했습니다. 11월에 추가한 결제 게이트와 자동 충전 enforcer, 12월에 추가한 지출 증명 충전 enforcer와 수신처 허용 목록 enforcer를 포함합니다.</span></li>
         <li class="rv"><span class="en">Built on the audited <b>MetaMask Delegation Framework v1.3.0</b> with zero lines of custom account code. ERC-7710 delegation, EIP-7702 accounts.</span><span class="ko">보안 감사를 마친 <b>MetaMask Delegation Framework v1.3.0</b> 위에 만들었고 계정 코드는 직접 작성하지 않았습니다. ERC-7710 위임, EIP-7702 계정.</span></li>
-        <li class="rv"><b>201</b> <span class="en">contract tests plus 75 package tests. Fork tests run against the pinned live chain.</span><span class="ko">개 컨트랙트 테스트와 75개 패키지 테스트를 갖췄습니다. 포크 테스트는 실제 체인의 특정 블록 상태를 복제해 실행합니다.</span></li>
-        <li class="rv"><span class="en">Two full cycles mined on the live testnet: the July cycle below, and a November cycle with auto top-up and the payment gate, visible live in the demo feed.</span><span class="ko">실제 테스트넷에서 처음부터 끝까지 두 번 실행했고, 그 거래가 모두 체인에 남아 있습니다. 아래 7월 사이클과, 자동 충전·결제 게이트가 포함된 11월 사이클입니다.</span></li>
+        <li class="rv"><b>201</b> <span class="en">contract tests plus 75 package tests. Fork tests run against a pinned block of the live chain.</span><span class="ko">개 컨트랙트 테스트와 75개 패키지 테스트를 갖췄습니다. 포크 테스트는 실제 체인의 특정 블록 상태를 복제해 실행합니다.</span></li>
+        <li class="rv"><span class="en">Two full cycles have been run end to end on the live testnet, and every transaction is on the chain: the July cycle below, and a November cycle with auto top-up and the payment gate.</span><span class="ko">실제 테스트넷에서 처음부터 끝까지 두 번 실행했고, 그 거래가 모두 체인에 남아 있습니다. 아래 7월 사이클과, 자동 충전·결제 게이트가 포함된 11월 사이클입니다.</span></li>
       </ul>
 
       <h3 class="sub-h"><span class="en">Recorded on GIWA Sepolia — July cycle</span><span class="ko">GIWA Sepolia에 남은 기록 — 7월 사이클</span></h3>
-      <p class="small" style="margin-top:8px;font-size:14px"><span class="en">Owner </span><span class="ko">소유자 </span><a class="mono" href="https://sepolia-explorer.giwa.io/address/0x7d558dEAf66985aE1358D96152EF1b7A28857a6C?tab=txs" target="_blank" rel="noopener">0x7d55…7a6C</a> · <span class="en">agent </span><span class="ko">에이전트 </span><a class="mono" href="https://sepolia-explorer.giwa.io/address/0xA8aa05641CE239F5Ceb3dFbd8EF5955D97CEBFdA?tab=txs" target="_blank" rel="noopener">0xA8aa…BFdA</a>. <span class="en">Every row is a mined transaction with an explorer link.</span><span class="ko">모든 행은 체인에 기록된 트랜잭션이며 익스플로러에서 확인할 수 있습니다.</span></p>
+      <p class="small" style="margin-top:8px;font-size:14px"><span class="en">Owner </span><span class="ko">소유자 </span><a class="mono" href="https://sepolia-explorer.giwa.io/address/0x7d558dEAf66985aE1358D96152EF1b7A28857a6C?tab=txs" target="_blank" rel="noopener">0x7d55…7a6C</a> · <span class="en">agent </span><span class="ko">에이전트 </span><a class="mono" href="https://sepolia-explorer.giwa.io/address/0xA8aa05641CE239F5Ceb3dFbd8EF5955D97CEBFdA?tab=txs" target="_blank" rel="noopener">0xA8aa…BFdA</a>. <span class="en">Every row is a transaction recorded on the chain, with an explorer link.</span><span class="ko">모든 행은 체인에 기록된 트랜잭션이며 익스플로러에서 확인할 수 있습니다.</span></p>
       <div class="tblwrap">
         <table class="tx">
           <thead><tr><th><span class="en">What happened</span><span class="ko">내용</span></th><th><span class="en">Call</span><span class="ko">호출</span></th><th><span class="en">Result</span><span class="ko">결과</span></th><th><span class="en">Block · UTC</span><span class="ko">블록 · UTC</span></th><th>Tx</th></tr></thead>
@@ -418,7 +418,7 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
         </table>
       </div>
       <h3 class="sub-h"><span class="en">Recorded on GIWA Sepolia — November cycle</span><span class="ko">GIWA Sepolia에 남은 기록 — 11월 사이클</span></h3>
-      <p class="small" style="margin-top:8px;font-size:14px"><span class="en">Spending account </span><span class="ko">지출 계정 </span><a class="mono" href="https://sepolia-explorer.giwa.io/address/0x7c15B921D9ab30c111588ED6409545c2519078Eb?tab=txs" target="_blank" rel="noopener">0x7c15…78Eb</a> · <span class="en">keeper </span><span class="ko">키퍼 </span><a class="mono" href="https://sepolia-explorer.giwa.io/address/0x8f2dA7cA5846fc8FBCDF52FE397A668012c57328?tab=txs" target="_blank" rel="noopener">0x8f2d…7328</a> · <span class="en">payment gate </span><span class="ko">결제 게이트 </span><a class="mono" href="https://sepolia-explorer.giwa.io/address/0xF188B4261CC1AA1491a234Ebc5c7E4E9854f0d38?tab=txs" target="_blank" rel="noopener">0xF188…0d38</a>. <span class="en">Auto top-up, then the payment gate. Every row is a mined transaction with an explorer link.</span><span class="ko">자동 충전에 이어 결제 게이트까지 실행했습니다. 모든 행은 체인에 기록된 트랜잭션이며 익스플로러에서 확인할 수 있습니다.</span></p>
+      <p class="small" style="margin-top:8px;font-size:14px"><span class="en">Spending account </span><span class="ko">지출 계정 </span><a class="mono" href="https://sepolia-explorer.giwa.io/address/0x7c15B921D9ab30c111588ED6409545c2519078Eb?tab=txs" target="_blank" rel="noopener">0x7c15…78Eb</a> · <span class="en">keeper </span><span class="ko">키퍼 </span><a class="mono" href="https://sepolia-explorer.giwa.io/address/0x8f2dA7cA5846fc8FBCDF52FE397A668012c57328?tab=txs" target="_blank" rel="noopener">0x8f2d…7328</a> · <span class="en">payment gate </span><span class="ko">결제 게이트 </span><a class="mono" href="https://sepolia-explorer.giwa.io/address/0xF188B4261CC1AA1491a234Ebc5c7E4E9854f0d38?tab=txs" target="_blank" rel="noopener">0xF188…0d38</a>. <span class="en">Auto top-up, then the payment gate. Every row is a transaction recorded on the chain, with an explorer link.</span><span class="ko">자동 충전에 이어 결제 게이트까지 실행했습니다. 모든 행은 체인에 기록된 트랜잭션이며 익스플로러에서 확인할 수 있습니다.</span></p>
       <div class="tblwrap">
         <table class="tx">
           <thead><tr><th><span class="en">What happened</span><span class="ko">내용</span></th><th><span class="en">Call</span><span class="ko">호출</span></th><th><span class="en">Result</span><span class="ko">결과</span></th><th><span class="en">Block · UTC</span><span class="ko">블록 · UTC</span></th><th>Tx</th></tr></thead>
@@ -441,11 +441,11 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
             <tr><td><span class="en">Bound agent pays 10 tKRW through the gate</span><span class="ko">바인딩된 에이전트가 게이트로 10 tKRW 결제</span></td><td class="mono">payDelegated</td><td><span class="badge ok"><i></i><span class="en">Executed</span><span class="ko">실행</span></span></td><td class="tn" style="white-space:nowrap">42,459,952<br><span class="small">11-27 18:44</span></td><td style="white-space:nowrap"><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0x82ba14d3e82b35275f283a8f86110b6c13a7e6c5177e89c1ec4d7405304767fa" target="_blank" rel="noopener">0x82ba…67fa</a></td></tr>
             <tr><td><span class="en">Bound agent tries 5,000 tKRW through the gate</span><span class="ko">바인딩된 에이전트가 게이트로 5,000 tKRW 시도</span></td><td class="mono">payDelegated</td><td><span class="badge no"><i></i><span class="en">Reverted</span><span class="ko">차단</span></span><span class="err">PerTxCapExceeded</span></td><td class="tn" style="white-space:nowrap">42,459,953<br><span class="small">11-27 18:44</span></td><td style="white-space:nowrap"><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0xaa0de3046fbb8e680951123089c4f983abb9c5a665002f3774d9b1e46cf7a875" target="_blank" rel="noopener">0xaa0d…a875</a></td></tr>
             <tr><td><span class="en">An unbound address tries the same pass</span><span class="ko">바인딩되지 않은 주소가 같은 패스로 시도</span></td><td class="mono">payDelegated</td><td><span class="badge no"><i></i><span class="en">Reverted</span><span class="ko">차단</span></span><span class="err">CallerNotBound</span></td><td class="tn" style="white-space:nowrap">42,459,963<br><span class="small">11-27 18:44</span></td><td style="white-space:nowrap"><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0xda8030be367c107a86095327307bfa56acedba87c3a1921c9a02b5ad0af3efd0" target="_blank" rel="noopener">0xda80…efd0</a></td></tr>
-            <tr><td><span class="en">Another bound agent tries after its owner revoked the gate pass</span><span class="ko">소유자가 게이트 패스를 철회한 뒤, 다른 바인딩된 에이전트가 결제 시도</span></td><td class="mono">payDelegated</td><td><span class="badge no"><i></i><span class="en">Reverted</span><span class="ko">차단</span></span><span class="err">CannotUseADisabledDelegation</span></td><td class="tn" style="white-space:nowrap">42,481,846<br><span class="small">11-28 00:49</span></td><td style="white-space:nowrap"><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0xe1902a0820e88b677f8bbec41662e3cb82d2a96ea26b7b0061e873aa79a18ddd" target="_blank" rel="noopener">0xe190…8ddd</a></td></tr>
+            <tr><td><span class="en">After the owner revokes the gate pass, another bound agent tries to pay</span><span class="ko">소유자가 게이트 패스를 철회한 뒤, 다른 바인딩된 에이전트가 결제 시도</span></td><td class="mono">payDelegated</td><td><span class="badge no"><i></i><span class="en">Reverted</span><span class="ko">차단</span></span><span class="err">CannotUseADisabledDelegation</span></td><td class="tn" style="white-space:nowrap">42,481,846<br><span class="small">11-28 00:49</span></td><td style="white-space:nowrap"><a class="mono" href="https://sepolia-explorer.giwa.io/tx/0xe1902a0820e88b677f8bbec41662e3cb82d2a96ea26b7b0061e873aa79a18ddd" target="_blank" rel="noopener">0xe190…8ddd</a></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small" style="margin-top:12px;font-size:14px"><span class="en">Refused attempts revert, so no funds move, but each attempt stays on the chain with the contract's reason. The November cycle (auto top-up, hourly cap, gate payments) streams live at </span><span class="ko">거부된 시도는 차단되어 자금이 움직이지 않지만, 시도와 거부 사유는 체인에 그대로 남습니다. 11월 사이클(자동 충전·시간당 한도·게이트 결제)은 </span><a href="https://demo.zipsa.xyz/console" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">demo.zipsa.xyz/console</a><span class="ko">에서 실시간으로 볼 수 있습니다.</span><span class="en">.</span></p>
+      <p class="small" style="margin-top:12px;font-size:14px"><span class="en">Refused attempts are blocked, so no funds move, but each attempt stays on the chain with the contract's reason. The November cycle (auto top-up, hourly cap, gate payments) streams live at </span><span class="ko">거부된 시도는 차단되어 자금이 움직이지 않지만, 시도와 거부 사유는 체인에 그대로 남습니다. 11월 사이클(자동 충전·시간당 한도·게이트 결제)은 </span><a href="https://demo.zipsa.xyz/console" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">demo.zipsa.xyz/console</a><span class="ko">에서 실시간으로 볼 수 있습니다.</span><span class="en">.</span></p>
 
       <h3 class="sub-h"><span class="en">Contracts</span><span class="ko">컨트랙트</span></h3>
       <p class="small" style="margin-top:8px;font-size:14px"><span class="en">All on GIWA Sepolia (chain 91342), source-verified. Written by ZIPSA:</span><span class="ko">전부 GIWA Sepolia(91342)에 배포, 소스 검증 완료. ZIPSA가 작성한 것:</span></p>
@@ -494,22 +494,22 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
     <div class="wrap">
       <p class="eyebrow"><span class="en">For institutions</span><span class="ko">기관</span></p>
       <h2><span class="en">Three questions every audit asks.</span><span class="ko">감사에서 받는 세 가지 질문.</span></h2>
-      <p class="lead" style="margin-top:20px"><span class="en">When an automated system starts executing subscriptions, orders or settlement on a client's behalf, compliance will ask: who is the customer behind this execution, how do we prove a control existed, and can the record be altered. ZIPSA produces those three answers onchain at every execution. Identity from institutional or exchange KYC, control from the contract, evidence from the chain.</span><span class="ko">자동화 시스템이 고객 대신 청약·주문·정산을 실행하게 되면, 준법감시 부서는 세 가지를 묻게 됩니다. 이 실행의 고객은 누구인가, 통제가 있었다는 것을 어떻게 증명하나, 그 기록은 고칠 수 없는가. ZIPSA는 실행할 때마다 이 세 가지 답을 체인에 남깁니다. 신원 확인은 기관이나 거래소의 KYC가, 통제는 컨트랙트가, 증거는 체인이 맡습니다.</span></p>
-      <div class="reg"><span class="en">Putting a daily limit on a bot wallet is already free. Where things stop is elsewhere: if you cannot prove who legally owns that wallet, exchange deposits, withdrawals and travel-rule checks stall. ZIPSA binds the bot wallet onchain to an owner whose address carries a Dojang record of customer verification, re-checks that link at every execution, and makes it queryable.</span><span class="ko">봇 지갑에 하루 한도를 거는 것은 이미 무료로 할 수 있습니다. 막히는 지점은 다른 데 있습니다. 그 지갑의 법적 소유자가 누구인지 증명하지 못하면 거래소 입출금과 트래블룰 확인에서 멈춥니다. ZIPSA는 봇 지갑을 고객확인을 받은 소유자와 온체인으로 연결하고, 실행할 때마다 그 연결을 다시 확인하며, 누구나 그 사실을 조회할 수 있게 합니다.</span></div>
+      <p class="lead" style="margin-top:20px"><span class="en">When an automated system starts executing subscriptions, orders or settlement on a client's behalf, compliance will ask: who is the customer behind this execution, how do we prove a control existed, and can the record be altered. ZIPSA leaves those three answers on the chain at every execution. Identity comes from institutional or exchange KYC, control from the contract, and evidence from the chain.</span><span class="ko">자동화 시스템이 고객 대신 청약·주문·정산을 실행하게 되면, 준법감시 부서는 세 가지를 묻게 됩니다. 이 실행의 고객은 누구인가, 통제가 있었다는 것을 어떻게 증명하나, 그 기록은 고칠 수 없는가. ZIPSA는 실행할 때마다 이 세 가지 답을 체인에 남깁니다. 신원 확인은 기관이나 거래소의 KYC가, 통제는 컨트랙트가, 증거는 체인이 맡습니다.</span></p>
+      <div class="reg"><span class="en">Putting a daily limit on a bot wallet is already free. Where things stop is elsewhere: if you cannot prove who legally owns that wallet, exchange deposits, withdrawals and travel-rule checks stall. ZIPSA links the bot wallet onchain to an owner who has passed customer verification, re-checks that link at every execution, and lets anyone query it.</span><span class="ko">봇 지갑에 하루 한도를 거는 것은 이미 무료로 할 수 있습니다. 막히는 지점은 다른 데 있습니다. 그 지갑의 법적 소유자가 누구인지 증명하지 못하면 거래소 입출금과 트래블룰 확인에서 멈춥니다. ZIPSA는 봇 지갑을 고객확인을 받은 소유자와 온체인으로 연결하고, 실행할 때마다 그 연결을 다시 확인하며, 누구나 그 사실을 조회할 수 있게 합니다.</span></div>
       <div class="qa">
         <div class="faq">
-          <details><summary><span class="en">Isn't this for retail users?</span><span class="ko">리테일용 아닌가요?</span></summary><p><span class="en">No. It answers the three questions compliance asks when an automated system executes inside an institution.</span><span class="ko">아닙니다. 기관의 자동화 시스템이 거래를 실행할 때 준법감시 부서가 요구하는 세 가지 질문(고객 특정·통제 증명·기록 무결성)에 답하기 위해 설계했습니다.</span></p></details>
-          <details><summary><span class="en">Can't server logic do this?</span><span class="ko">서버 로직으로 되지 않나요?</span></summary><p><span class="en">Most of it, yes. But when the server is compromised, or when you are being audited, server logic can't prove itself. ZIPSA covers that part.</span><span class="ko">평상시에는 대부분 가능합니다. 다만 서버가 침해되거나 외부 감사를 받을 때는 서버 내부 로그만으로 통제 여부를 증명할 수 없습니다. ZIPSA는 바로 이 빈틈을 온체인에서 보완합니다.</span></p></details>
-          <details><summary><span class="en">How is it different from a custody provider's policy engine?</span><span class="ko">수탁 업체의 정책 기능과 무엇이 다른가요?</span></summary><p><span class="en">The policy lives on the chain instead of inside the provider, and funds are never handed to anyone. A custodian's travel rule answers who sent and received between VASPs; when an agent sends, it has no answer for who the sender is. That answer is ZIPSA's registry, so the two are used together.</span><span class="ko">정책을 수탁사 내부가 아닌 온체인에 두고, 자금을 제3자에게 맡기지 않습니다. 수탁사의 트래블룰은 VASP 간 송수신자만 식별할 뿐, 에이전트가 실행한 거래의 실제 책임 주체까지는 밝히지 못합니다. ZIPSA 레지스트리가 이 지점을 보완하므로 수탁 서비스와 함께 쓰실 수 있습니다.</span></p></details>
-          <details><summary><span class="en">How is it different from an agent payment rail?</span><span class="ko">에이전트 결제 레일과는 무엇이 다른가요?</span></summary><p><span class="en">A rail makes payments happen inside a limit. ZIPSA ties each execution to the person accountable for it and checks that link every time. It sits on top of a rail, so the two can be used together.</span><span class="ko">결제 레일이 한도 내 결제를 처리한다면, ZIPSA는 그 실행의 책임 주체를 소유자로 특정하고 실행할 때마다 연결 상태를 확인합니다. 결제 레일 위에 얹어 함께 쓰는 계층입니다.</span></p></details>
-          <details><summary><span class="en">Can't a multisig module with spending limits do this?</span><span class="ko">멀티시그 모듈의 지출 한도로 되지 않나요?</span></summary><p><span class="en">The limits, yes, and if that is all you need, use it. What ZIPSA adds is the signer's verified legal identity and a record you can hand to an auditor.</span><span class="ko">단순한 지출 한도 설정만 필요하다면 멀티시그 모듈로 충분합니다. ZIPSA는 여기에 고객확인을 받은 소유자와의 연결, 그리고 감사 때 제출할 온체인 기록을 더합니다.</span></p></details>
-          <details><summary><span class="en">Does the agent hold the funds?</span><span class="ko">에이전트가 자금을 보관하나요?</span></summary><p><span class="en">No. Payments go straight from the owner's spending account within the signed pass. Revoking the pass moves nothing.</span><span class="ko">아닙니다. 결제는 소유자가 서명한 패스의 한도 안에서 소유자의 지출 계정에서 직접 나갑니다. 패스를 철회해도 자금은 소유자 계정에 그대로 남습니다.</span></p></details>
-          <details><summary><span class="en">What about mainnet?</span><span class="ko">메인넷은요?</span></summary><p><span class="en">Today it runs on GIWA Sepolia. The same contracts deploy on an institution's own EVM chain with its KYC as the identity source.</span><span class="ko">현재는 GIWA Sepolia 테스트넷에서 운영하고 있습니다. 같은 컨트랙트를 기관 전용 EVM 체인에도 배포할 수 있게 설계했고, 그때는 기관 자체 KYC가 신원 확인의 근거가 됩니다.</span></p></details>
+          <details><summary><span class="en">Isn't this for retail users?</span><span class="ko">리테일용 아닌가요?</span></summary><p><span class="en">No. It is built to answer the three questions compliance asks when an institution's automated system executes transactions: who the customer is, proof of control, and record integrity.</span><span class="ko">아닙니다. 기관의 자동화 시스템이 거래를 실행할 때 준법감시 부서가 요구하는 세 가지 질문(고객 특정·통제 증명·기록 무결성)에 답하기 위해 설계했습니다.</span></p></details>
+          <details><summary><span class="en">Can't server logic do this?</span><span class="ko">서버 로직으로 되지 않나요?</span></summary><p><span class="en">In normal operation, mostly yes. But when the server is breached or you face an external audit, the server's own logs cannot prove the controls held. ZIPSA fills that gap on chain.</span><span class="ko">평상시에는 대부분 가능합니다. 다만 서버가 침해되거나 외부 감사를 받을 때는 서버 내부 로그만으로 통제 여부를 증명할 수 없습니다. ZIPSA는 바로 이 빈틈을 온체인에서 보완합니다.</span></p></details>
+          <details><summary><span class="en">How is it different from a custody provider's policy engine?</span><span class="ko">수탁 업체의 정책 기능과 무엇이 다른가요?</span></summary><p><span class="en">The policy lives on chain rather than inside the custodian, and funds are not handed to a third party. A custodian's travel rule identifies senders and receivers between VASPs, but not who is accountable for a transaction an agent executed. ZIPSA's registry fills that gap, so it works alongside custody.</span><span class="ko">정책을 수탁사 내부가 아닌 온체인에 두고, 자금을 제3자에게 맡기지 않습니다. 수탁사의 트래블룰은 VASP 간 송수신자만 식별할 뿐, 에이전트가 실행한 거래의 실제 책임 주체까지는 밝히지 못합니다. ZIPSA 레지스트리가 이 지점을 보완하므로 수탁 서비스와 함께 쓰실 수 있습니다.</span></p></details>
+          <details><summary><span class="en">How is it different from an agent payment rail?</span><span class="ko">에이전트 결제 레일과는 무엇이 다른가요?</span></summary><p><span class="en">A rail processes payments within a limit. ZIPSA identifies the owner accountable for each execution and checks that link every time. It is a layer that sits on top of a rail.</span><span class="ko">결제 레일이 한도 내 결제를 처리한다면, ZIPSA는 그 실행의 책임 주체를 소유자로 특정하고 실행할 때마다 연결 상태를 확인합니다. 결제 레일 위에 얹어 함께 쓰는 계층입니다.</span></p></details>
+          <details><summary><span class="en">Can't a multisig module with spending limits do this?</span><span class="ko">멀티시그 모듈의 지출 한도로 되지 않나요?</span></summary><p><span class="en">If spending limits are all you need, a multisig module is enough. ZIPSA adds the link to an owner who has passed customer verification, and an onchain record you can submit in an audit.</span><span class="ko">단순한 지출 한도 설정만 필요하다면 멀티시그 모듈로 충분합니다. ZIPSA는 여기에 고객확인을 받은 소유자와의 연결, 그리고 감사 때 제출할 온체인 기록을 더합니다.</span></p></details>
+          <details><summary><span class="en">Does the agent hold the funds?</span><span class="ko">에이전트가 자금을 보관하나요?</span></summary><p><span class="en">No. Payments go directly from the owner's spending account, within the limits of the pass the owner signed. If the pass is revoked, the funds stay in the owner's account.</span><span class="ko">아닙니다. 결제는 소유자가 서명한 패스의 한도 안에서 소유자의 지출 계정에서 직접 나갑니다. 패스를 철회해도 자금은 소유자 계정에 그대로 남습니다.</span></p></details>
+          <details><summary><span class="en">What about mainnet?</span><span class="ko">메인넷은요?</span></summary><p><span class="en">Today it runs on the GIWA Sepolia testnet. The same contracts are designed to deploy on an institution's own EVM chain, where the institution's own KYC becomes the basis for identity.</span><span class="ko">현재는 GIWA Sepolia 테스트넷에서 운영하고 있습니다. 같은 컨트랙트를 기관 전용 EVM 체인에도 배포할 수 있게 설계했고, 그때는 기관 자체 KYC가 신원 확인의 근거가 됩니다.</span></p></details>
         </div>
         <div class="brief">
           <p><span class="en">Exploring this for your institution? Tell us your use case and we will walk you through it.</span><span class="ko">기관 적용을 검토 중이시라면 사용 사례를 알려 주세요. 직접 설명드리겠습니다.</span></p>
           <a class="btn primary" href="mailto:hello@zipsa.xyz?subject=ZIPSA%20inquiry"><span class="en">Get in touch</span><span class="ko">도입 문의</span></a>
-          <p class="small"><span class="en">Regulated-finance requirements, CDD subject, auditable evidence, are design premises here, not compliance claims.</span><span class="ko">규제 금융의 고객확인(CDD) 대상 특정과 감사 증적 요건을 고려해 설계했으며, 특정 법령이나 규제 준수를 법적으로 보증하지는 않습니다.</span></p>
+          <p class="small"><span class="en">Designed with regulated-finance requirements in mind (identifying the CDD subject, audit evidence). It is not a legal guarantee of compliance with any specific law or regulation.</span><span class="ko">규제 금융의 고객확인(CDD) 대상 특정과 감사 증적 요건을 고려해 설계했으며, 특정 법령이나 규제 준수를 법적으로 보증하지는 않습니다.</span></p>
         </div>
       </div>
     </div>
@@ -520,11 +520,11 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
     <div class="wrap">
       <p class="eyebrow">GIWA</p>
       <h2><span class="en">Native to GIWA.</span><span class="ko">GIWA에서만 가능한 구조</span></h2>
-      <p class="lead" style="margin-top:20px"><span class="en">ZIPSA is a GASOK Phase 3 team. It is built on the pieces only GIWA provides.</span><span class="ko">ZIPSA는 GIWA 가속 프로그램 GASOK의 Phase 3 팀으로, GIWA 고유 기능을 기반으로 설계했습니다.</span></p>
+      <p class="lead" style="margin-top:20px"><span class="en">ZIPSA is a GASOK Phase 3 team, designed around features unique to GIWA.</span><span class="ko">ZIPSA는 GIWA 가속 프로그램 GASOK의 Phase 3 팀으로, GIWA 고유 기능을 기반으로 설계했습니다.</span></p>
       <div class="cards c3" style="margin-top:48px">
-        <div class="card rv"><h3><span class="en">Dojang</span><span class="ko">도장(Dojang)</span></h3><span class="state in"><span class="en">In use</span><span class="ko">사용 중</span></span><p><span class="en">The identity anchor. Owner verification runs against the real Dojang contracts, with no mock.</span><span class="ko">소유자가 고객확인을 받았는지 확인하는 근거입니다. 모의 컨트랙트가 아니라 GIWA의 실제 도장 컨트랙트를 조회합니다. 다만 테스트넷 도장은 실제 본인 확인이 아닙니다.</span></p></div>
-        <div class="card rv"><h3><span class="en">GIWA Wallet</span><span class="ko">GIWA 월렛</span></h3><span class="state"><span class="en">Adapter designed</span><span class="ko">연동 설계 중</span></span><p><span class="en">Where owners will sign passes, set limits and revoke. The demo wallet in the console is the placeholder for this seat.</span><span class="ko">소유자가 패스에 서명하고 한도를 설정·철회하는 환경입니다. 현재 데모 콘솔에서는 데모 월렛이 이 역할을 임시로 대신합니다.</span></p></div>
-        <div class="card rv"><h3><span class="en">Bojagi</span><span class="ko">보자기(Bojagi)</span></h3><span class="state"><span class="en">Exploring</span><span class="ko">검토 중</span></span><p><span class="en">Zero-knowledge privacy for payment amounts, so institutions can keep figures private while the controls stay provable.</span><span class="ko">결제 금액을 가려 주는 영지식 증명 기능입니다. 기관이 거래 금액을 노출하지 않고도 내부 통제가 정상 작동했음을 증명할 수 있도록 적용을 검토하고 있습니다.</span></p></div>
+        <div class="card rv"><h3><span class="en">Dojang</span><span class="ko">도장(Dojang)</span></h3><span class="state in"><span class="en">In use</span><span class="ko">사용 중</span></span><p><span class="en">The basis for checking that an owner has passed customer verification. ZIPSA queries GIWA's real Dojang contracts, not a mock. On testnet, however, a Dojang record is not a real identity check.</span><span class="ko">소유자가 고객확인을 받았는지 확인하는 근거입니다. 모의 컨트랙트가 아니라 GIWA의 실제 도장 컨트랙트를 조회합니다. 다만 테스트넷 도장은 실제 본인 확인이 아닙니다.</span></p></div>
+        <div class="card rv"><h3><span class="en">GIWA Wallet</span><span class="ko">GIWA 월렛</span></h3><span class="state"><span class="en">Adapter designed</span><span class="ko">연동 설계 중</span></span><p><span class="en">Where owners will sign passes and set or revoke limits. For now, the demo wallet in the console stands in for it.</span><span class="ko">소유자가 패스에 서명하고 한도를 설정·철회하는 환경입니다. 현재 데모 콘솔에서는 데모 월렛이 이 역할을 임시로 대신합니다.</span></p></div>
+        <div class="card rv"><h3><span class="en">Bojagi</span><span class="ko">보자기(Bojagi)</span></h3><span class="state"><span class="en">Exploring</span><span class="ko">검토 중</span></span><p><span class="en">A zero-knowledge feature that hides payment amounts. We are looking at applying it so institutions can prove their controls worked without exposing amounts.</span><span class="ko">결제 금액을 가려 주는 영지식 증명 기능입니다. 기관이 거래 금액을 노출하지 않고도 내부 통제가 정상 작동했음을 증명할 수 있도록 적용을 검토하고 있습니다.</span></p></div>
       </div>
     </div>
   </section>
@@ -547,12 +547,12 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
         <div class="now"><h3>Now</h3><ul>
           <li><span class="en">18 contracts verified on GIWA Sepolia</span><span class="ko">GIWA Sepolia 컨트랙트 18개 배포 및 소스 검증</span></li>
           <li><span class="en">Dojang-anchored owner binding, checked at every execution</span><span class="ko">도장(Dojang) 기반 소유자 바인딩, 실행할 때마다 재확인</span></li>
-          <li><span class="en">Payment gate and auto top-up from the main wallet</span><span class="ko">결제 게이트, 지출만큼만 채우는 자동 충전, 수신처 허용 목록</span></li>
-          <li><span class="en">Public live demo with red-team lab</span><span class="ko">레드팀 테스트를 포함한 공개 라이브 데모 운영</span></li>
+          <li><span class="en">Payment gate, spend-backed auto top-up, recipient allowlist</span><span class="ko">결제 게이트, 지출만큼만 채우는 자동 충전, 수신처 허용 목록</span></li>
+          <li><span class="en">Public live demo with red-team tests</span><span class="ko">레드팀 테스트를 포함한 공개 라이브 데모 운영</span></li>
         </ul></div>
         <div><h3>Next</h3><ul>
           <li><span class="en">Owner continuity check for smart-account and multisig owners</span><span class="ko">스마트계정·멀티시그 소유권 연속성 검증</span></li>
-          <li><span class="en">Attribution receipts and a monthly control report</span><span class="ko">책임 주체가 적힌 결제 영수증과 월간 통제 리포트</span></li>
+          <li><span class="en">Payment receipts that name the accountable owner, and a monthly control report</span><span class="ko">책임 주체가 적힌 결제 영수증과 월간 통제 리포트</span></li>
           <li><span class="en">Per-deposit addresses that screen incoming funds</span><span class="ko">입금 검증용 건별 전용 입금 주소</span></li>
           <li><span class="en">GIWA agent delegation spec</span><span class="ko">GIWA 에이전트 위임 표준 스펙 정의</span></li>
         </ul></div>
@@ -584,7 +584,7 @@ footer .legal{margin-top:36px;color:var(--ink-3)}
     <div class="cols">
       <div>
         <b><span class="en">Testnet only. ZIPSA is not a financial service. tKRW is an unbacked test token.</span><span class="ko">테스트넷에서만 작동하며, 금융 서비스가 아닙니다. tKRW는 실제 가치가 없는 테스트용 토큰입니다.</span></b>
-        <p><span class="en">ZIPSA cannot stop a bad purchase inside the limit. What it fixes is the ceiling on loss and who is accountable.</span><span class="ko">한도 안에서 잘못 나간 지출까지 막지는 못합니다. ZIPSA가 정해 두는 것은 손실의 상한과 책임 주체입니다.</span></p>
+        <p><span class="en">ZIPSA does not prevent bad spending within the limits. It sets the maximum loss and who is accountable.</span><span class="ko">한도 안에서 잘못 나간 지출까지 막지는 못합니다. ZIPSA가 정해 두는 것은 손실의 상한과 책임 주체입니다.</span></p>
       </div>
       <div>
         <b><span class="en">Explore</span><span class="ko">둘러보기</span></b>
